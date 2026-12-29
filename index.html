@@ -41,6 +41,7 @@
         <button class="phase-tab" id="tabPhase20" role="tab" aria-selected="false">XX</button>
         <button class="phase-tab" id="tabPhase21" role="tab" aria-selected="false">XXI</button>
         <button class="phase-tab" id="tabPhase22" role="tab" aria-selected="false">XXII</button>
+        <button class="phase-tab" id="tabPhase23" role="tab" aria-selected="false">XXIII</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -345,6 +346,16 @@
       <div class="ring-status active"><span class="status-label">Stability</span><span class="status-deg" id="p22StabPct">25%</span></div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XXIII) -->
+    <footer class="hud-readout phase23-readout" id="hudReadout23" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Masks</span>
+        <div class="terrace-pips"><span class="tpip" id="p23Pip0"></span><span class="tpip" id="p23Pip1"></span><span class="tpip" id="p23Pip2"></span><span class="tpip" id="p23Pip3"></span></div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active"><span class="status-label">Harmony</span><span class="status-deg" id="p23HarmonyPct">12%</span></div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -379,6 +390,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase20">XX</button>
           <button class="secondary-brass-btn" id="btnJumpPhase21">XXI</button>
           <button class="secondary-brass-btn" id="btnJumpPhase22">XXII</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase23">XXIII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -708,6 +720,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin22">Stabilize the Portal</button>
         <div class="intro-controls-note">Drag Shards &middot; Keys 1–3 / Tab &amp; Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase XXIII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay23" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XXIII</div>
+        <h2 class="intro-title">The Grand Planisphere</h2>
+        <p class="intro-copy">
+          A colossal ancient astrolabe terrace rises out of the monsoon hillside.<br />
+          Dozens of brass masks spin through torrential rain — align all four master rings north to harmonize the entire terrace.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin23">Command the Terrace</button>
+        <div class="intro-controls-note">Drag Rings &middot; Keys 1–4 / Tab &amp; Arrows</div>
       </div>
     </div>
 
@@ -1300,9 +1327,32 @@
           <div class="stat"><span class="stat-val">XXII / XXII</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay22">Stabilize Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase23">Phase XXIII: Grand Planisphere</button>
+          <button class="secondary-brass-btn" id="btnReplay22">Stabilize Again</button>
           <button class="secondary-brass-btn" id="btnLinger22">Watch the Portal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XXIII completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay23" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XXIII / XXIII</div>
+        <h2 class="intro-title">The Terrace Awakens</h2>
+        <p class="complete-quote">
+          &ldquo;Twenty-eight wet brass masks locked to the storm,<br />
+          turning the whole mountain into one living sky.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime23">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">28</span><span class="stat-key">Masks</span></div>
+          <div class="stat"><span class="stat-val">XXIII / XXIII</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay23">Align Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger23">Watch the Astrolabe</button>
         </div>
       </div>
     </div>
@@ -1333,6 +1383,7 @@
   <script src="js/phase20.js"></script>
   <script src="js/phase21.js"></script>
   <script src="js/phase22.js"></script>
+  <script src="js/phase23.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
