@@ -2156,7 +2156,6 @@
     }
     if (p22.dragIdx !== -1) {
       p22.dragIdx = -1;
-    p23.dragIdx = -1;
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
       canvas.style.cursor = 'default';
     }
