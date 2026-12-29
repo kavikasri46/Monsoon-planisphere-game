@@ -169,7 +169,8 @@ html, body {
 .phase16-readout[hidden],
 .phase17-readout[hidden],
 .phase18-readout[hidden],
-.phase19-readout[hidden] {
+.phase19-readout[hidden],
+.phase20-readout[hidden] {
   display: none;
 }
 

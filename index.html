@@ -38,6 +38,7 @@
         <button class="phase-tab" id="tabPhase17" role="tab" aria-selected="false">XVII</button>
         <button class="phase-tab" id="tabPhase18" role="tab" aria-selected="false">XVIII</button>
         <button class="phase-tab" id="tabPhase19" role="tab" aria-selected="false">XIX</button>
+        <button class="phase-tab" id="tabPhase20" role="tab" aria-selected="false">XX</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -317,6 +318,13 @@
       <div class="ring-status active"><span class="status-label">Level</span><span class="status-deg" id="p19Depth">36%</span></div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XX) -->
+    <footer class="hud-readout phase20-readout" id="hudReadout20" aria-live="polite" hidden>
+      <div class="ring-status active"><span class="status-label">Race</span><span class="lip-badge warn" id="p20Timer">18.0s</span></div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active"><span class="status-label">Upper/Mid</span><span class="status-deg" id="p20Levels">92/44</span></div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -348,6 +356,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase17">XVII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase18">XVIII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase19">XIX</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase20">XX</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -632,6 +641,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin19">Enter the Stepwell</button>
         <div class="intro-controls-note">Click Valves I–III &middot; Keys 1, 2, 3</div>
+      </div>
+    </div>
+
+    <!-- Phase XX intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay20" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XX</div>
+        <h2 class="intro-title">Counter-Balance Sluices</h2>
+        <p class="intro-copy">
+          Draining the <strong>Upper Terrace</strong> temporarily floods the <strong>Middle Tier</strong>.<br />
+          Balance both sluices (click or <strong>1 / 2</strong>) to bring Upper &le; 30% and Middle &le; 58% within <strong>18.0s</strong>!
+        </p>
+        <button class="primary-brass-btn" id="btnBegin20">Begin the Race</button>
+        <div class="intro-controls-note">Click Sluices or Keys 1 &amp; 2</div>
       </div>
     </div>
 
@@ -1155,9 +1179,32 @@
           <div class="stat"><span class="stat-val">XIX / XIX</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay19">Brace Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase20">Phase XX: Counter-Balance</button>
+          <button class="secondary-brass-btn" id="btnReplay19">Brace Again</button>
           <button class="secondary-brass-btn" id="btnLinger19">Watch the Stepwell</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XX grand anthology finale card -->
+    <div class="overlay complete-overlay" id="completeOverlay20" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker" id="p20Kicker">MONSOON PLANISPHERE &middot; XX / XX</div>
+        <h2 class="intro-title" id="p20Title">All Twenty Phases Complete</h2>
+        <p class="complete-quote" id="p20Quote">
+          &ldquo;From first brass star wheel to twentieth sluice,<br />
+          you carried the entire monsoon home to the stars.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime20">0.0s</span><span class="stat-key">Time Left</span></div>
+          <div class="stat"><span class="stat-val" id="statMid20">OK</span><span class="stat-key">Middle Tier</span></div>
+          <div class="stat"><span class="stat-val">XX / XX</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay20">Race Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger20">Watch the Terraces</button>
         </div>
       </div>
     </div>
@@ -1185,6 +1232,7 @@
   <script src="js/phase17.js"></script>
   <script src="js/phase18.js"></script>
   <script src="js/phase19.js"></script>
+  <script src="js/phase20.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@
   const tabPhase17 = document.getElementById('tabPhase17');
   const tabPhase18 = document.getElementById('tabPhase18');
   const tabPhase19 = document.getElementById('tabPhase19');
+  const tabPhase20 = document.getElementById('tabPhase20');
   const phaseName = document.getElementById('phaseName');
   const whisperHint = document.getElementById('whisperHint');
   const btnHint = document.getElementById('btnHint');
@@ -54,6 +55,7 @@
   const btnJumpPhase17 = document.getElementById('btnJumpPhase17');
   const btnJumpPhase18 = document.getElementById('btnJumpPhase18');
   const btnJumpPhase19 = document.getElementById('btnJumpPhase19');
+  const btnJumpPhase20 = document.getElementById('btnJumpPhase20');
   const btnToPhase2 = document.getElementById('btnToPhase2');
   const btnReplay = document.getElementById('btnReplay');
   const btnLinger = document.getElementById('btnLinger');
@@ -295,6 +297,7 @@
   const introOverlay19 = document.getElementById('introOverlay19');
   const completeOverlay19 = document.getElementById('completeOverlay19');
   const btnBegin19 = document.getElementById('btnBegin19');
+  const btnToPhase20 = document.getElementById('btnToPhase20');
   const btnReplay19 = document.getElementById('btnReplay19');
   const btnLinger19 = document.getElementById('btnLinger19');
   const hudReadout19 = document.getElementById('hudReadout19');
@@ -305,6 +308,21 @@
   const p19Quote = document.getElementById('p19Quote');
   const statTime19 = document.getElementById('statTime19');
   const statValves19 = document.getElementById('statValves19');
+
+  // Phase XX overlays & HUD
+  const introOverlay20 = document.getElementById('introOverlay20');
+  const completeOverlay20 = document.getElementById('completeOverlay20');
+  const btnBegin20 = document.getElementById('btnBegin20');
+  const btnReplay20 = document.getElementById('btnReplay20');
+  const btnLinger20 = document.getElementById('btnLinger20');
+  const hudReadout20 = document.getElementById('hudReadout20');
+  const p20Timer = document.getElementById('p20Timer');
+  const p20Levels = document.getElementById('p20Levels');
+  const p20Kicker = document.getElementById('p20Kicker');
+  const p20Title = document.getElementById('p20Title');
+  const p20Quote = document.getElementById('p20Quote');
+  const statTime20 = document.getElementById('statTime20');
+  const statMid20 = document.getElementById('statMid20');
 
   const audio = new MP.MonsoonAudio();
   const props = MP.createSceneProps(20261229);
@@ -387,6 +405,8 @@
   MP.Phase18.reset(p18);
   // Phase XIX State
   const p19 = MP.Phase19.createState(19067);
+  // Phase XX State
+  const p20 = MP.Phase20.createState(20099);
 
   let layout1 = MP.computeLayout(window.innerWidth, window.innerHeight);
   let layout2 = MP.Phase2.computeLayout(window.innerWidth, window.innerHeight);
@@ -407,6 +427,7 @@
   let layout17 = MP.Phase17.computeLayout(window.innerWidth, window.innerHeight);
   let layout18 = MP.Phase18.computeLayout(window.innerWidth, window.innerHeight);
   let layout19 = MP.Phase19.computeLayout(window.innerWidth, window.innerHeight);
+  let layout20 = MP.Phase20.computeLayout(window.innerWidth, window.innerHeight);
   let lastFrame = performance.now();
 
   function formatTime(sec) {
@@ -444,6 +465,7 @@
     layout17 = MP.Phase17.computeLayout(w, h);
     layout18 = MP.Phase18.computeLayout(w, h);
     layout19 = MP.Phase19.computeLayout(w, h);
+    layout20 = MP.Phase20.computeLayout(w, h);
   }
 
   // ------------------------------------------------------------------
@@ -510,6 +532,8 @@
     tabPhase18.setAttribute('aria-selected', num === 18 ? 'true' : 'false');
     tabPhase19.classList.toggle('active', num === 19);
     tabPhase19.setAttribute('aria-selected', num === 19 ? 'true' : 'false');
+    tabPhase20.classList.toggle('active', num === 20);
+    tabPhase20.setAttribute('aria-selected', num === 20 ? 'true' : 'false');
 
     // Hide all overlays & phase HUD bars first
     introOverlay.hidden = true;
@@ -550,6 +574,8 @@
     completeOverlay18.hidden = true;
     introOverlay19.hidden = true;
     completeOverlay19.hidden = true;
+    introOverlay20.hidden = true;
+    completeOverlay20.hidden = true;
     hudReadout.hidden = true;
     hudReadout2.hidden = true;
     hudReadout3.hidden = true;
@@ -569,6 +595,7 @@
     hudReadout17.hidden = true;
     hudReadout18.hidden = true;
     hudReadout19.hidden = true;
+    hudReadout20.hidden = true;
     audio.setProximityResonance(0);
     audio.setPortalHum(0);
 
@@ -801,7 +828,7 @@
       if (skipIntro) { MP.Phase18.reset(p18); p18.mode = 'playing'; audio.init(); }
       else if (p18.mode === 'intro') introOverlay18.hidden = false;
       updatePhase18Whisper();
-    } else {
+    } else if (num === 19) {
       phaseName.textContent = 'The Thunder-Clap Countdown';
       btnHint.hidden = true;
       hudReadout19.hidden = false;
@@ -811,6 +838,16 @@
       if (skipIntro) { MP.Phase19.reset(p19, audio); p19.mode = 'playing'; audio.init(); }
       else if (p19.mode === 'intro') introOverlay19.hidden = false;
       updatePhase19Whisper();
+    } else {
+      phaseName.textContent = 'Counter-Balance Sluices';
+      btnHint.hidden = true;
+      hudReadout20.hidden = false;
+      hudReadout20.classList.remove('hidden');
+      audio.setSluiceFlow(0.2);
+      audio.setRainIntensity(0.48, 3200);
+      if (skipIntro) { MP.Phase20.reset(p20); p20.mode = 'playing'; audio.init(); }
+      else if (p20.mode === 'intro') introOverlay20.hidden = false;
+      updatePhase20Whisper();
     }
   }
 
@@ -1278,6 +1315,23 @@
     updatePhase19Whisper();
   }
 
+  function updatePhase20Whisper() {
+    if (currentPhase !== 20) return;
+    whisperHint.textContent = p20.mode === 'won'
+      ? 'Upper & middle terraces balanced — all 20 phases complete!'
+      : 'Balance Upper (1) & Middle (2) sluices so Middle stays below overflow';
+    whisperHint.classList.toggle('aligned', p20.mode === 'won');
+  }
+
+  function updateHUD20() {
+    p20Timer.textContent = `${p20.timeLeft.toFixed(1)}s`;
+    p20Timer.classList.toggle('warn', p20.mode === 'playing' && p20.timeLeft < 6.0);
+    p20Timer.classList.toggle('safe', p20.mode === 'won');
+    p20Levels.textContent = `${Math.round(p20.levels[0] * 100)}/${Math.round(p20.levels[1] * 100)}`;
+    hudReadout20.classList.toggle('resonant', p20.mode === 'won');
+    updatePhase20Whisper();
+  }
+
   function syncWeirButtons() {
     weirBtns.forEach((btn, i) => btn.classList.toggle('active', p2.selectedGate === i));
   }
@@ -1329,6 +1383,13 @@
   // ------------------------------------------------------------------
   function onPointerDown(e) {
     audio.init();
+    if (currentPhase === 20) {
+      if (p20.mode !== 'playing') return;
+      const idx = MP.Phase20.hitTest(layout20, e.clientX, e.clientY);
+      if (idx !== -1) MP.Phase20.toggleSluice(p20, idx, audio);
+      return;
+    }
+
     if (currentPhase === 19) {
       if (p19.mode !== 'playing') return;
       const idx = MP.Phase19.hitTest(layout19, e.clientX, e.clientY);
@@ -1593,6 +1654,14 @@
   }
 
   function onPointerMove(e) {
+    if (currentPhase === 20) {
+      if (p20.mode === 'playing') {
+        p20.hoverIdx = MP.Phase20.hitTest(layout20, e.clientX, e.clientY);
+        canvas.style.cursor = p20.hoverIdx !== -1 ? 'pointer' : 'default';
+      }
+      return;
+    }
+
     if (currentPhase === 19) {
       if (p19.mode === 'playing') {
         p19.hoverIdx = MP.Phase19.hitTest(layout19, e.clientX, e.clientY);
@@ -2061,6 +2130,14 @@
       if (currentPhase === 17 && p17.mode !== 'intro') restartPhase17();
       if (currentPhase === 18 && p18.mode !== 'intro') restartPhase18();
       if (currentPhase === 19 && p19.mode !== 'intro') restartPhase19();
+      if (currentPhase === 20 && p20.mode !== 'intro') restartPhase20();
+      return;
+    }
+
+    if (currentPhase === 20) {
+      if (p20.mode === 'intro' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); beginPhase20(); return; }
+      if (e.key === '1') { MP.Phase20.toggleSluice(p20, 0, audio); return; }
+      if (e.key === '2') { MP.Phase20.toggleSluice(p20, 1, audio); return; }
       return;
     }
 
@@ -2593,6 +2670,15 @@
     updatePhase19Whisper();
   }
 
+  function beginPhase20() {
+    audio.init();
+    MP.Phase20.reset(p20);
+    p20.mode = 'playing';
+    introOverlay20.classList.add('fading');
+    setTimeout(() => { introOverlay20.hidden = true; introOverlay20.classList.remove('fading'); }, 520);
+    updatePhase20Whisper();
+  }
+
   function restartPhase1() {
     audio.init();
     completeOverlay.hidden = true;
@@ -2763,6 +2849,15 @@
     MP.Phase19.reset(p19, audio);
     p19.mode = 'playing';
     updatePhase19Whisper();
+  }
+
+  function restartPhase20() {
+    audio.init();
+    completeOverlay20.hidden = true;
+    introOverlay20.hidden = true;
+    MP.Phase20.reset(p20);
+    p20.mode = 'playing';
+    updatePhase20Whisper();
   }
 
   // ------------------------------------------------------------------
@@ -3067,7 +3162,7 @@
       });
       updateHUD18();
       MP.Phase18.render(ctx, p18, layout18);
-    } else {
+    } else if (currentPhase === 19) {
       MP.Phase19.step(
         p19, dt, layout19, audio, state.keysDown,
         () => {
@@ -3085,6 +3180,24 @@
       );
       updateHUD19();
       MP.Phase19.render(ctx, p19, layout19);
+    } else {
+      MP.Phase20.step(
+        p20, dt, layout20, audio, state.keysDown,
+        () => {
+          p20Kicker.textContent = 'MONSOON PLANISPHERE · XX / XX'; p20Title.textContent = 'All Twenty Phases Complete';
+          p20Quote.innerHTML = '&ldquo;From first brass star wheel to twentieth sluice,<br />you carried the entire monsoon home to the stars.&rdquo;';
+          statTime20.textContent = `${p20.timeLeft.toFixed(1)}s`; statMid20.textContent = `${Math.round(p20.levels[1] * 100)}%`;
+          btnReplay20.textContent = 'Race Again'; completeOverlay20.hidden = false;
+        },
+        () => {
+          p20Kicker.textContent = 'COUNTER-BALANCE BROKEN'; p20Title.textContent = 'Middle Tier Flooded';
+          p20Quote.innerHTML = '&ldquo;Open the Middle Sluice before Upper overwhelms it.<br />Juggle 1 &amp; 2 against the clock.&rdquo;';
+          statTime20.textContent = '0.0s'; statMid20.textContent = `${Math.round(p20.levels[1] * 100)}%`;
+          btnReplay20.textContent = 'Retry'; completeOverlay20.hidden = false;
+        }
+      );
+      updateHUD20();
+      MP.Phase20.render(ctx, p20, layout20);
     }
 
     requestAnimationFrame(frame);
@@ -3119,6 +3232,7 @@
   tabPhase17.addEventListener('click', () => switchToPhase(17));
   tabPhase18.addEventListener('click', () => switchToPhase(18));
   tabPhase19.addEventListener('click', () => switchToPhase(19));
+  tabPhase20.addEventListener('click', () => switchToPhase(20));
   btnBegin.addEventListener('click', beginPhase1);
   btnJumpPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnJumpPhase3.addEventListener('click', () => switchToPhase(3, false));
@@ -3138,6 +3252,7 @@
   btnJumpPhase17.addEventListener('click', () => switchToPhase(17, false));
   btnJumpPhase18.addEventListener('click', () => switchToPhase(18, false));
   btnJumpPhase19.addEventListener('click', () => switchToPhase(19, false));
+  btnJumpPhase20.addEventListener('click', () => switchToPhase(20, false));
   btnToPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnToPhase3.addEventListener('click', () => switchToPhase(3, false));
   btnToPhase4.addEventListener('click', () => switchToPhase(4, false));
@@ -3156,6 +3271,7 @@
   btnToPhase17.addEventListener('click', () => switchToPhase(17, false));
   btnToPhase18.addEventListener('click', () => switchToPhase(18, false));
   btnToPhase19.addEventListener('click', () => switchToPhase(19, false));
+  btnToPhase20.addEventListener('click', () => switchToPhase(20, false));
   btnBegin2.addEventListener('click', beginPhase2);
   btnBegin3.addEventListener('click', beginPhase3);
   btnBegin4.addEventListener('click', beginPhase4);
@@ -3174,6 +3290,7 @@
   btnBegin17.addEventListener('click', beginPhase17);
   btnBegin18.addEventListener('click', beginPhase18);
   btnBegin19.addEventListener('click', beginPhase19);
+  btnBegin20.addEventListener('click', beginPhase20);
   btnReplay.addEventListener('click', restartPhase1);
   btnReplay2.addEventListener('click', restartPhase2);
   btnReplay3.addEventListener('click', restartPhase3);
@@ -3193,6 +3310,7 @@
   btnReplay17.addEventListener('click', restartPhase17);
   btnReplay18.addEventListener('click', restartPhase18);
   btnReplay19.addEventListener('click', restartPhase19);
+  btnReplay20.addEventListener('click', restartPhase20);
   btnClutchHud.addEventListener('click', () => {
     if (currentPhase === 6 && p6.mode === 'playing') {
       audio.init();
@@ -3259,6 +3377,9 @@
   btnLinger19.addEventListener('click', () => {
     completeOverlay19.hidden = true;
   });
+  btnLinger20.addEventListener('click', () => {
+    completeOverlay20.hidden = true;
+  });
   btnHint.addEventListener('click', triggerHint);
   btnAudio.addEventListener('click', toggleAudio);
   btnReset.addEventListener('click', () => {
@@ -3280,7 +3401,8 @@
     else if (currentPhase === 16) restartPhase16();
     else if (currentPhase === 17) restartPhase17();
     else if (currentPhase === 18) restartPhase18();
-    else restartPhase19();
+    else if (currentPhase === 19) restartPhase19();
+    else restartPhase20();
   });
   weirBtns.forEach((btn) => {
     btn.addEventListener('click', () => selectGate(Number(btn.dataset.gate)));
