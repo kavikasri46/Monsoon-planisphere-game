@@ -36,6 +36,7 @@
         <button class="phase-tab" id="tabPhase15" role="tab" aria-selected="false">XV</button>
         <button class="phase-tab" id="tabPhase16" role="tab" aria-selected="false">XVI</button>
         <button class="phase-tab" id="tabPhase17" role="tab" aria-selected="false">XVII</button>
+        <button class="phase-tab" id="tabPhase18" role="tab" aria-selected="false">XVIII</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -300,6 +301,14 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XVIII) -->
+    <footer class="hud-readout phase18-readout" id="hudReadout18" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Rings</span>
+        <div class="terrace-pips"><span class="tpip" id="qPip0"></span><span class="tpip" id="qPip1"></span><span class="tpip" id="qPip2"></span><span class="tpip" id="qPip3"></span></div>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -329,6 +338,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase15">XV</button>
           <button class="secondary-brass-btn" id="btnJumpPhase16">XVI</button>
           <button class="secondary-brass-btn" id="btnJumpPhase17">XVII</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase18">XVIII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -583,6 +593,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin17">Leap to the Stones</button>
         <div class="intro-controls-note">Click Platforms &middot; Keys 1–3 or &larr;/&rarr;</div>
+      </div>
+    </div>
+
+    <!-- Phase XVIII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay18" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XVIII</div>
+        <h2 class="intro-title">Quadruple Constellation Mask</h2>
+        <p class="intro-copy">
+          Four concentric brass rings rest in an emerald rice basin as rising water foams at the control platform.<br />
+          Align all four star notches straight north to calm the basin.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin18">Align the Four Rings</button>
+        <div class="intro-controls-note">Drag Rings &middot; Keys 1–4 / Tab &amp; Arrows</div>
       </div>
     </div>
 
@@ -1060,9 +1085,32 @@
           <div class="stat"><span class="stat-val">XVII / XVII</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay17">Cross Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase18">Phase XVIII: Quad Mask</button>
+          <button class="secondary-brass-btn" id="btnReplay17">Cross Again</button>
           <button class="secondary-brass-btn" id="btnLinger17">Watch the Stones</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XVIII completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay18" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XVIII / XVIII</div>
+        <h2 class="intro-title">Emerald Basin Calm</h2>
+        <p class="complete-quote">
+          &ldquo;Four rings of bronze meet north as one;<br />
+          the foaming tide stills among young rice.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime18">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">4 / 4</span><span class="stat-key">Rings</span></div>
+          <div class="stat"><span class="stat-val">XVIII / XVIII</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay18">Align Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger18">Watch the Basin</button>
         </div>
       </div>
     </div>
@@ -1088,6 +1136,7 @@
   <script src="js/phase15.js"></script>
   <script src="js/phase16.js"></script>
   <script src="js/phase17.js"></script>
+  <script src="js/phase18.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
