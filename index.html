@@ -34,6 +34,7 @@
         <button class="phase-tab" id="tabPhase13" role="tab" aria-selected="false">XIII</button>
         <button class="phase-tab" id="tabPhase14" role="tab" aria-selected="false">XIV</button>
         <button class="phase-tab" id="tabPhase15" role="tab" aria-selected="false">XV</button>
+        <button class="phase-tab" id="tabPhase16" role="tab" aria-selected="false">XVI</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -282,6 +283,14 @@
       <div class="ring-status active"><span class="status-label">Beam</span><span class="status-deg" id="p15BeamPct">20%</span></div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XVI) -->
+    <footer class="hud-readout phase16-readout" id="hudReadout16" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Masks</span>
+        <div class="terrace-pips"><span class="tpip" id="wPip0"></span><span class="tpip" id="wPip1"></span><span class="tpip" id="wPip2"></span></div>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -309,6 +318,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase13">XIII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase14">XIV</button>
           <button class="secondary-brass-btn" id="btnJumpPhase15">XV</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase16">XVI</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -532,6 +542,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin15">Focus the Beam</button>
         <div class="intro-controls-note">Drag Rings &middot; Keys 1–3 / Tab &amp; Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase XVI intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay16" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XVI</div>
+        <h2 class="intro-title">The Great Water Wheel</h2>
+        <p class="intro-copy">
+          A massive mossy clockwork gear spins continuously, shifting the terrace masks.<br />
+          Scramble between Levers <strong>I, II &amp; III</strong> and pull each one right as its glowing window aligns!
+        </p>
+        <button class="primary-brass-btn" id="btnBegin16">Meet the Great Wheel</button>
+        <div class="intro-controls-note">Click Levers I–III &middot; Keys 1, 2, 3</div>
       </div>
     </div>
 
@@ -963,9 +988,32 @@
           <div class="stat"><span class="stat-val">XV / XV</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay15">Focus Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase16">Phase XVI: Great Wheel</button>
+          <button class="secondary-brass-btn" id="btnReplay15">Focus Again</button>
           <button class="secondary-brass-btn" id="btnLinger15">Watch the Beam</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XVI grand finale card -->
+    <div class="overlay complete-overlay" id="completeOverlay16" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XVI / XVI</div>
+        <h2 class="intro-title">Clockwork Mastered</h2>
+        <p class="complete-quote">
+          &ldquo;Moss turns with water, water turns with sky;<br />
+          all three shifting masks hold still in bronze.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime16">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">3 / 3</span><span class="stat-key">Masks</span></div>
+          <div class="stat"><span class="stat-val">XVI / XVI</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay16">Scramble Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger16">Watch the Wheel</button>
         </div>
       </div>
     </div>
@@ -989,6 +1037,7 @@
   <script src="js/phase13.js"></script>
   <script src="js/phase14.js"></script>
   <script src="js/phase15.js"></script>
+  <script src="js/phase16.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@
   const tabPhase13 = document.getElementById('tabPhase13');
   const tabPhase14 = document.getElementById('tabPhase14');
   const tabPhase15 = document.getElementById('tabPhase15');
+  const tabPhase16 = document.getElementById('tabPhase16');
   const phaseName = document.getElementById('phaseName');
   const whisperHint = document.getElementById('whisperHint');
   const btnHint = document.getElementById('btnHint');
@@ -46,6 +47,7 @@
   const btnJumpPhase13 = document.getElementById('btnJumpPhase13');
   const btnJumpPhase14 = document.getElementById('btnJumpPhase14');
   const btnJumpPhase15 = document.getElementById('btnJumpPhase15');
+  const btnJumpPhase16 = document.getElementById('btnJumpPhase16');
   const btnToPhase2 = document.getElementById('btnToPhase2');
   const btnReplay = document.getElementById('btnReplay');
   const btnLinger = document.getElementById('btnLinger');
@@ -242,12 +244,23 @@
   const introOverlay15 = document.getElementById('introOverlay15');
   const completeOverlay15 = document.getElementById('completeOverlay15');
   const btnBegin15 = document.getElementById('btnBegin15');
+  const btnToPhase16 = document.getElementById('btnToPhase16');
   const btnReplay15 = document.getElementById('btnReplay15');
   const btnLinger15 = document.getElementById('btnLinger15');
   const hudReadout15 = document.getElementById('hudReadout15');
   const bPips = [document.getElementById('bPip0'), document.getElementById('bPip1'), document.getElementById('bPip2')];
   const p15BeamPct = document.getElementById('p15BeamPct');
   const statTime15 = document.getElementById('statTime15');
+
+  // Phase XVI overlays & HUD
+  const introOverlay16 = document.getElementById('introOverlay16');
+  const completeOverlay16 = document.getElementById('completeOverlay16');
+  const btnBegin16 = document.getElementById('btnBegin16');
+  const btnReplay16 = document.getElementById('btnReplay16');
+  const btnLinger16 = document.getElementById('btnLinger16');
+  const hudReadout16 = document.getElementById('hudReadout16');
+  const wPips = [document.getElementById('wPip0'), document.getElementById('wPip1'), document.getElementById('wPip2')];
+  const statTime16 = document.getElementById('statTime16');
 
   const audio = new MP.MonsoonAudio();
   const props = MP.createSceneProps(20261229);
@@ -321,6 +334,8 @@
   // Phase XV State
   const p15 = MP.Phase15.createState(15073);
   MP.Phase15.reset(p15);
+  // Phase XVI State
+  const p16 = MP.Phase16.createState(16061);
 
   let layout1 = MP.computeLayout(window.innerWidth, window.innerHeight);
   let layout2 = MP.Phase2.computeLayout(window.innerWidth, window.innerHeight);
@@ -337,6 +352,7 @@
   let layout13 = MP.Phase13.computeLayout(window.innerWidth, window.innerHeight);
   let layout14 = MP.Phase14.computeLayout(window.innerWidth, window.innerHeight);
   let layout15 = MP.Phase15.computeLayout(window.innerWidth, window.innerHeight);
+  let layout16 = MP.Phase16.computeLayout(window.innerWidth, window.innerHeight);
   let lastFrame = performance.now();
 
   function formatTime(sec) {
@@ -370,6 +386,7 @@
     layout13 = MP.Phase13.computeLayout(w, h);
     layout14 = MP.Phase14.computeLayout(w, h);
     layout15 = MP.Phase15.computeLayout(w, h);
+    layout16 = MP.Phase16.computeLayout(w, h);
   }
 
   // ------------------------------------------------------------------
@@ -427,6 +444,8 @@
     tabPhase14.setAttribute('aria-selected', num === 14 ? 'true' : 'false');
     tabPhase15.classList.toggle('active', num === 15);
     tabPhase15.setAttribute('aria-selected', num === 15 ? 'true' : 'false');
+    tabPhase16.classList.toggle('active', num === 16);
+    tabPhase16.setAttribute('aria-selected', num === 16 ? 'true' : 'false');
 
     // Hide all overlays & phase HUD bars first
     introOverlay.hidden = true;
@@ -459,6 +478,8 @@
     completeOverlay14.hidden = true;
     introOverlay15.hidden = true;
     completeOverlay15.hidden = true;
+    introOverlay16.hidden = true;
+    completeOverlay16.hidden = true;
     hudReadout.hidden = true;
     hudReadout2.hidden = true;
     hudReadout3.hidden = true;
@@ -474,6 +495,7 @@
     hudReadout13.hidden = true;
     hudReadout14.hidden = true;
     hudReadout15.hidden = true;
+    hudReadout16.hidden = true;
     audio.setProximityResonance(0);
     audio.setPortalHum(0);
 
@@ -666,7 +688,7 @@
       if (skipIntro) { MP.Phase14.reset(p14); p14.mode = 'playing'; audio.init(); }
       else if (p14.mode === 'intro') introOverlay14.hidden = false;
       updatePhase14Whisper();
-    } else {
+    } else if (num === 15) {
       phaseName.textContent = 'Mid-Storm Celestial Beam';
       btnHint.hidden = true;
       hudReadout15.hidden = false;
@@ -676,6 +698,16 @@
       if (skipIntro) { MP.Phase15.reset(p15); p15.mode = 'playing'; audio.init(); }
       else if (p15.mode === 'intro') introOverlay15.hidden = false;
       updatePhase15Whisper();
+    } else {
+      phaseName.textContent = 'The Great Water Wheel';
+      btnHint.hidden = true;
+      hudReadout16.hidden = false;
+      hudReadout16.classList.remove('hidden');
+      audio.setSluiceFlow(0.55);
+      audio.setRainIntensity(0.46, 3100);
+      if (skipIntro) { MP.Phase16.reset(p16); p16.mode = 'playing'; audio.init(); }
+      else if (p16.mode === 'intro') introOverlay16.hidden = false;
+      updatePhase16Whisper();
     }
   }
 
@@ -1084,6 +1116,20 @@
     updatePhase15Whisper();
   }
 
+  function updatePhase16Whisper() {
+    if (currentPhase !== 16) return;
+    whisperHint.textContent = p16.mode === 'complete'
+      ? 'All three shifting terrace masks locked in harmony'
+      : 'Scramble between Levers I–III (keys 1–3) as the glowing mask aligns!';
+    whisperHint.classList.toggle('aligned', p16.mode === 'complete');
+  }
+
+  function updateHUD16() {
+    p16.locked.forEach((ok, i) => wPips[i].classList.toggle('balanced', ok));
+    hudReadout16.classList.toggle('resonant', p16.mode === 'complete');
+    updatePhase16Whisper();
+  }
+
   function syncWeirButtons() {
     weirBtns.forEach((btn, i) => btn.classList.toggle('active', p2.selectedGate === i));
   }
@@ -1135,6 +1181,13 @@
   // ------------------------------------------------------------------
   function onPointerDown(e) {
     audio.init();
+    if (currentPhase === 16) {
+      if (p16.mode !== 'playing') return;
+      const idx = MP.Phase16.hitTest(layout16, e.clientX, e.clientY);
+      if (idx !== -1) MP.Phase16.triggerLever(p16, idx, audio);
+      return;
+    }
+
     if (currentPhase === 15) {
       if (p15.mode !== 'playing') return;
       const ri = MP.Phase15.hitTest(p15, layout15, e.clientX, e.clientY);
@@ -1367,6 +1420,14 @@
   }
 
   function onPointerMove(e) {
+    if (currentPhase === 16) {
+      if (p16.mode === 'playing') {
+        p16.leverHover = MP.Phase16.hitTest(layout16, e.clientX, e.clientY);
+        canvas.style.cursor = p16.leverHover !== -1 ? 'pointer' : 'default';
+      }
+      return;
+    }
+
     if (currentPhase === 15) {
       if (p15.dragRing !== -1 && p15.mode === 'playing') {
         const ang = Math.atan2((e.clientY - layout15.cy) / 0.58, (e.clientX - layout15.cx) / 1.18);
@@ -1792,6 +1853,13 @@
       if (currentPhase === 13 && p13.mode !== 'intro') restartPhase13();
       if (currentPhase === 14 && p14.mode !== 'intro') restartPhase14();
       if (currentPhase === 15 && p15.mode !== 'intro') restartPhase15();
+      if (currentPhase === 16 && p16.mode !== 'intro') restartPhase16();
+      return;
+    }
+
+    if (currentPhase === 16) {
+      if (p16.mode === 'intro' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); beginPhase16(); return; }
+      if (['1', '2', '3'].includes(e.key)) { MP.Phase16.triggerLever(p16, Number(e.key) - 1, audio); return; }
       return;
     }
 
@@ -2258,6 +2326,15 @@
     updatePhase15Whisper();
   }
 
+  function beginPhase16() {
+    audio.init();
+    MP.Phase16.reset(p16);
+    p16.mode = 'playing';
+    introOverlay16.classList.add('fading');
+    setTimeout(() => { introOverlay16.hidden = true; introOverlay16.classList.remove('fading'); }, 520);
+    updatePhase16Whisper();
+  }
+
   function restartPhase1() {
     audio.init();
     completeOverlay.hidden = true;
@@ -2392,6 +2469,15 @@
     MP.Phase15.reset(p15);
     p15.mode = 'playing';
     updatePhase15Whisper();
+  }
+
+  function restartPhase16() {
+    audio.init();
+    completeOverlay16.hidden = true;
+    introOverlay16.hidden = true;
+    MP.Phase16.reset(p16);
+    p16.mode = 'playing';
+    updatePhase16Whisper();
   }
 
   // ------------------------------------------------------------------
@@ -2668,13 +2754,20 @@
       });
       updateHUD14();
       MP.Phase14.render(ctx, p14, layout14);
-    } else {
+    } else if (currentPhase === 15) {
       MP.Phase15.step(p15, dt, layout15, audio, state.keysDown, () => {
         statTime15.textContent = formatTime(p15.playElapsed);
         completeOverlay15.hidden = false;
       });
       updateHUD15();
       MP.Phase15.render(ctx, p15, layout15);
+    } else {
+      MP.Phase16.step(p16, dt, layout16, audio, state.keysDown, () => {
+        statTime16.textContent = formatTime(p16.playElapsed);
+        completeOverlay16.hidden = false;
+      });
+      updateHUD16();
+      MP.Phase16.render(ctx, p16, layout16);
     }
 
     requestAnimationFrame(frame);
@@ -2705,6 +2798,7 @@
   tabPhase13.addEventListener('click', () => switchToPhase(13));
   tabPhase14.addEventListener('click', () => switchToPhase(14));
   tabPhase15.addEventListener('click', () => switchToPhase(15));
+  tabPhase16.addEventListener('click', () => switchToPhase(16));
   btnBegin.addEventListener('click', beginPhase1);
   btnJumpPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnJumpPhase3.addEventListener('click', () => switchToPhase(3, false));
@@ -2720,6 +2814,7 @@
   btnJumpPhase13.addEventListener('click', () => switchToPhase(13, false));
   btnJumpPhase14.addEventListener('click', () => switchToPhase(14, false));
   btnJumpPhase15.addEventListener('click', () => switchToPhase(15, false));
+  btnJumpPhase16.addEventListener('click', () => switchToPhase(16, false));
   btnToPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnToPhase3.addEventListener('click', () => switchToPhase(3, false));
   btnToPhase4.addEventListener('click', () => switchToPhase(4, false));
@@ -2734,6 +2829,7 @@
   btnToPhase13.addEventListener('click', () => switchToPhase(13, false));
   btnToPhase14.addEventListener('click', () => switchToPhase(14, false));
   btnToPhase15.addEventListener('click', () => switchToPhase(15, false));
+  btnToPhase16.addEventListener('click', () => switchToPhase(16, false));
   btnBegin2.addEventListener('click', beginPhase2);
   btnBegin3.addEventListener('click', beginPhase3);
   btnBegin4.addEventListener('click', beginPhase4);
@@ -2748,6 +2844,7 @@
   btnBegin13.addEventListener('click', beginPhase13);
   btnBegin14.addEventListener('click', beginPhase14);
   btnBegin15.addEventListener('click', beginPhase15);
+  btnBegin16.addEventListener('click', beginPhase16);
   btnReplay.addEventListener('click', restartPhase1);
   btnReplay2.addEventListener('click', restartPhase2);
   btnReplay3.addEventListener('click', restartPhase3);
@@ -2763,6 +2860,7 @@
   btnReplay13.addEventListener('click', restartPhase13);
   btnReplay14.addEventListener('click', restartPhase14);
   btnReplay15.addEventListener('click', restartPhase15);
+  btnReplay16.addEventListener('click', restartPhase16);
   btnClutchHud.addEventListener('click', () => {
     if (currentPhase === 6 && p6.mode === 'playing') {
       audio.init();
@@ -2817,6 +2915,9 @@
   btnLinger15.addEventListener('click', () => {
     completeOverlay15.hidden = true;
   });
+  btnLinger16.addEventListener('click', () => {
+    completeOverlay16.hidden = true;
+  });
   btnHint.addEventListener('click', triggerHint);
   btnAudio.addEventListener('click', toggleAudio);
   btnReset.addEventListener('click', () => {
@@ -2834,7 +2935,8 @@
     else if (currentPhase === 12) restartPhase12();
     else if (currentPhase === 13) restartPhase13();
     else if (currentPhase === 14) restartPhase14();
-    else restartPhase15();
+    else if (currentPhase === 15) restartPhase15();
+    else restartPhase16();
   });
   weirBtns.forEach((btn) => {
     btn.addEventListener('click', () => selectGate(Number(btn.dataset.gate)));
