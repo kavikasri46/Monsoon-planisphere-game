@@ -738,6 +738,25 @@
       src.stop(now + 5.4);
     }
 
+    playAcousticClicker(closeness = 0) {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const c = MP.clamp(closeness, 0, 1);
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      const freq = 360 + c * 740;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.62, now + 0.05);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.045 + c * 0.095, now + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.075 + c * 0.14);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    }
+
     setProximityResonance(amount) {
       if (!this.ready || !this.droneGain) return;
       const clamped = MP.clamp(amount, 0, 1);

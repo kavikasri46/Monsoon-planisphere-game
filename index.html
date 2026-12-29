@@ -28,7 +28,8 @@
         <button class="phase-tab" id="tabPhase7" role="tab" aria-selected="false">VII</button>
         <button class="phase-tab" id="tabPhase8" role="tab" aria-selected="false">VIII</button>
         <button class="phase-tab" id="tabPhase9" role="tab" aria-selected="false">IX</button>
-        <button class="phase-tab" id="tabPhase10" role="tab" aria-selected="false">X &middot; Release</button>
+        <button class="phase-tab" id="tabPhase10" role="tab" aria-selected="false">X</button>
+        <button class="phase-tab" id="tabPhase11" role="tab" aria-selected="false">XI</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -224,6 +225,23 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XI) -->
+    <footer class="hud-readout phase11-readout" id="hudReadout11" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Markers</span>
+        <div class="terrace-pips">
+          <span class="tpip" id="mPip0"></span>
+          <span class="tpip" id="mPip1"></span>
+          <span class="tpip" id="mPip2"></span>
+        </div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active">
+        <span class="status-label">Signal</span>
+        <span class="status-deg" id="p11SignalPct">0%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -246,6 +264,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase8">VIII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase9">IX</button>
           <button class="secondary-brass-btn" id="btnJumpPhase10">X</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase11">XI</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -392,6 +411,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin10">Take the Emergency Lever</button>
         <div class="intro-controls-note">Click PIN 1 &middot; Pull Lever Down &middot; Scroll / Hold &darr; or S</div>
+      </div>
+    </div>
+
+    <!-- Phase XI intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay11" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XI</div>
+        <h2 class="intro-title">Churned Mud Runoff</h2>
+        <p class="intro-copy">
+          Thick monsoon silt swallows the submerged star markers.<br />
+          Sweep the brass compass wheel and listen as the acoustic clicker quickens —<br />
+          press <strong>PING</strong> (<code>Space</code>) right over each chime to lock all three.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin11">Listen Beneath the Mud</button>
+        <div class="intro-controls-note">Drag / Arrows to sweep &middot; Space / Click PING to lock</div>
       </div>
     </div>
 
@@ -708,9 +743,32 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay10">Release Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase11">Phase XI: Churned Mud</button>
+          <button class="secondary-brass-btn" id="btnReplay10">Release Again</button>
           <button class="secondary-brass-btn" id="btnLinger10">Watch the Spillway</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XI completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay11" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MARKERS FOUND BY EAR</div>
+        <h2 class="intro-title">Acoustic Lock Complete</h2>
+        <p class="complete-quote">
+          &ldquo;Where muddy waters blind the eye,<br />
+          the small brass clicker finds the sky.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime11">0:00</span><span class="stat-key">Sonar Time</span></div>
+          <div class="stat"><span class="stat-val">3 / 3</span><span class="stat-key">Markers</span></div>
+          <div class="stat"><span class="stat-val">XI / XI</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay11">Listen Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger11">Watch the Terrace</button>
         </div>
       </div>
     </div>
@@ -729,6 +787,7 @@
   <script src="js/phase8.js"></script>
   <script src="js/phase9.js"></script>
   <script src="js/phase10.js"></script>
+  <script src="js/phase11.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
