@@ -30,6 +30,7 @@
         <button class="phase-tab" id="tabPhase9" role="tab" aria-selected="false">IX</button>
         <button class="phase-tab" id="tabPhase10" role="tab" aria-selected="false">X</button>
         <button class="phase-tab" id="tabPhase11" role="tab" aria-selected="false">XI</button>
+        <button class="phase-tab" id="tabPhase12" role="tab" aria-selected="false">XII</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -242,6 +243,13 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XII) -->
+    <footer class="hud-readout phase12-readout" id="hudReadout12" aria-live="polite" hidden>
+      <div class="ring-status" id="statusC12"><span class="status-label">Center</span><span class="status-deg" id="c12Deg">—</span></div>
+      <div class="readout-divider"></div>
+      <div class="ring-status" id="statusO12"><span class="status-label">Outer</span><span class="status-deg" id="o12Deg">—</span></div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -265,6 +273,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase9">IX</button>
           <button class="secondary-brass-btn" id="btnJumpPhase10">X</button>
           <button class="secondary-brass-btn" id="btnJumpPhase11">XI</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase12">XII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -427,6 +436,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin11">Listen Beneath the Mud</button>
         <div class="intro-controls-note">Drag / Arrows to sweep &middot; Space / Click PING to lock</div>
+      </div>
+    </div>
+
+    <!-- Phase XII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay12" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XII</div>
+        <h2 class="intro-title">Interlocking Cogwheels</h2>
+        <p class="intro-copy">
+          Turning the central star wheel spins the outer terrace ring in reverse through four bronze pinions.<br />
+          Use careful counter-rotations until both notches meet the north chevron at 0&deg;.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin12">Mesh the Cogwheels</button>
+        <div class="intro-controls-note">Drag Center / Outer &middot; Tab to switch &middot; Arrows / Scroll</div>
       </div>
     </div>
 
@@ -766,9 +790,32 @@
           <div class="stat"><span class="stat-val">XI / XI</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay11">Listen Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase12">Phase XII: Cogwheels</button>
+          <button class="secondary-brass-btn" id="btnReplay11">Listen Again</button>
           <button class="secondary-brass-btn" id="btnLinger11">Watch the Terrace</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XII completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay12" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">COGWHEELS ALIGNED</div>
+        <h2 class="intro-title">Counter-Rotation Complete</h2>
+        <p class="complete-quote">
+          &ldquo;Every backward tooth carried its twin home;<br />
+          center and terrace rest beneath one north star.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime12">0:00</span><span class="stat-key">Gear Time</span></div>
+          <div class="stat"><span class="stat-val">0&deg; / 0&deg;</span><span class="stat-key">Aligned</span></div>
+          <div class="stat"><span class="stat-val">XII / XII</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay12">Spin Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger12">Watch the Gears</button>
         </div>
       </div>
     </div>
@@ -788,6 +835,7 @@
   <script src="js/phase9.js"></script>
   <script src="js/phase10.js"></script>
   <script src="js/phase11.js"></script>
+  <script src="js/phase12.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
