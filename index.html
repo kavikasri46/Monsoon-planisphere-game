@@ -43,6 +43,7 @@
         <button class="phase-tab" id="tabPhase22" role="tab" aria-selected="false">XXII</button>
         <button class="phase-tab" id="tabPhase23" role="tab" aria-selected="false">XXIII</button>
         <button class="phase-tab" id="tabPhase24" role="tab" aria-selected="false">XXIV</button>
+        <button class="phase-tab" id="tabPhase25" role="tab" aria-selected="false">XXV</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -367,6 +368,16 @@
       <div class="ring-status active"><span class="status-label">Sluice</span><span class="status-deg" id="p24SluicePct">28%</span></div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XXV) -->
+    <footer class="hud-readout phase25-readout" id="hudReadout25" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Conduits</span>
+        <div class="terrace-pips"><span class="tpip" id="p25Pip0"></span><span class="tpip" id="p25Pip1"></span><span class="tpip" id="p25Pip2"></span></div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active"><span class="status-label">Ascent</span><span class="status-deg" id="p25AscentPct">18%</span></div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -403,6 +414,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase22">XXII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase23">XXIII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase24">XXIV</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase25">XXV</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -762,6 +774,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin24">Ignite Final Lock</button>
         <div class="intro-controls-note">Drag Tiers &middot; Keys 1–4 / Tab &amp; Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase XXV intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay25" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XXV</div>
+        <h2 class="intro-title">The Sky Portal Opens</h2>
+        <p class="intro-copy">
+          A swirling cosmic vortex tears open the monsoon sky above the flooded sanctuary.<br />
+          Align all three celestial conduit rings north to lift the rising floodwater upward into the clouds!
+        </p>
+        <button class="primary-brass-btn" id="btnBegin25">Open the Sky Portal</button>
+        <div class="intro-controls-note">Drag Conduits &middot; Keys 1–3 / Tab &amp; Arrows</div>
       </div>
     </div>
 
@@ -1400,9 +1427,32 @@
           <div class="stat"><span class="stat-val">XXIV / XXIV</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay24">Lock Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase25">Phase XXV: Sky Portal</button>
+          <button class="secondary-brass-btn" id="btnReplay24">Lock Again</button>
           <button class="secondary-brass-btn" id="btnLinger24">Watch the Sluices</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XXV completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay25" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XXV / XXV</div>
+        <h2 class="intro-title">Celestial Ascent</h2>
+        <p class="complete-quote">
+          &ldquo;The floodwater lifted in ribbons of starlight,<br />
+          spiraling skyward into the open monsoon vortex.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime25">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">100%</span><span class="stat-key">Ascent</span></div>
+          <div class="stat"><span class="stat-val">XXV / XXV</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay25">Ascend Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger25">Watch the Vortex</button>
         </div>
       </div>
     </div>
@@ -1435,6 +1485,7 @@
   <script src="js/phase22.js"></script>
   <script src="js/phase23.js"></script>
   <script src="js/phase24.js"></script>
+  <script src="js/phase25.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
