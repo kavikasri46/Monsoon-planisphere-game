@@ -22,6 +22,7 @@
         <button class="phase-tab active" id="tabPhase1" role="tab" aria-selected="true">I &middot; First Sluice</button>
         <button class="phase-tab" id="tabPhase2" role="tab" aria-selected="false">II &middot; Rising Drizzle</button>
         <button class="phase-tab" id="tabPhase3" role="tab" aria-selected="false">III &middot; Submerged Warning</button>
+        <button class="phase-tab" id="tabPhase4" role="tab" aria-selected="false">IV &middot; Swan</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -113,6 +114,29 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase IV) -->
+    <footer class="hud-readout phase4-readout" id="hudReadout4" aria-live="polite" hidden>
+      <div class="ring-status" id="statusMask">
+        <span class="status-label">Bronze Mask</span>
+        <div class="star-pips" id="cygPips">
+          <span class="pip"></span>
+          <span class="pip"></span>
+          <span class="pip"></span>
+          <span class="pip"></span>
+          <span class="pip"></span>
+          <span class="pip"></span>
+          <span class="pip"></span>
+        </div>
+        <span class="status-deg" id="maskDeg">—</span>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status" id="statusAxis">
+        <span class="status-label">Swan Axis</span>
+        <div class="chevron-pip"></div>
+        <span class="status-deg" id="axisDeg">—</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -126,8 +150,9 @@
         </p>
         <div class="complete-actions">
           <button class="primary-brass-btn" id="btnBegin">Touch the Wheel</button>
-          <button class="secondary-brass-btn" id="btnJumpPhase2">Phase II</button>
-          <button class="secondary-brass-btn" id="btnJumpPhase3">Phase III</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase2">II</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase3">III</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase4">IV</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -162,6 +187,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin3">Take the Levers</button>
         <div class="intro-controls-note">Drag levers &middot; Click jammed levers &middot; Keys 1&ndash;3 &amp; Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase IV intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay4" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE IV</div>
+        <h2 class="intro-title">Alignment of the Swan</h2>
+        <p class="intro-copy">
+          The storm breaks over the flooded sanctuary terrace.<br />
+          Turn the perforated bronze mask until underwater starlight blazes through its slits,<br />
+          then align the gilded axis to lock Cygnus into place.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin4">Reveal the Swan</button>
+        <div class="intro-controls-note">Drag mask &amp; axis &middot; Scroll &middot; Arrows, Tab &amp; H</div>
       </div>
     </div>
 
@@ -254,8 +295,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay3">Hold the Storm Again</button>
+          <button class="primary-brass-btn" id="btnToPhase4">Phase IV: Alignment of the Swan</button>
+          <button class="secondary-brass-btn" id="btnReplay3">Hold Again</button>
           <button class="secondary-brass-btn" id="btnLinger3">Watch the Clouds</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase IV finale completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay4" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE COMPLETE</div>
+        <h2 class="intro-title">Cygnus Locked</h2>
+        <p class="complete-quote">
+          &ldquo;Through pierced bronze the sunken sky rises;<br />
+          the swan spreads its wings across the still terrace.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime4">0:00</span>
+            <span class="stat-key">Alignment Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">7 / 7</span>
+            <span class="stat-key">Cygnus Lit</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">IV / IV</span>
+            <span class="stat-key">Phases Complete</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay4">Align Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Return to Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger4">Gaze at the Mirror</button>
         </div>
       </div>
     </div>
@@ -267,6 +341,7 @@
   <script src="js/scene.js"></script>
   <script src="js/phase2.js"></script>
   <script src="js/phase3.js"></script>
+  <script src="js/phase4.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -349,6 +349,63 @@
       osc.stop(now + 0.95);
     }
 
+    playSwanChime(index = 0) {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      // Ethereal Cygnus crystalline arpeggio (E4, F#4, G4, B4, D5, E5, G5)
+      const scale = [329.63, 369.99, 392.0, 493.88, 587.33, 659.25, 783.99];
+      const f = scale[index % scale.length];
+      const now = this.ctx.currentTime;
+
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f;
+
+      const overtone = this.ctx.createOscillator();
+      overtone.type = 'triangle';
+      overtone.frequency.value = f * 2;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.075, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.0001, now);
+      og.gain.linearRampToValueAtTime(0.022, now + 0.02);
+      og.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+      osc.connect(g);
+      overtone.connect(og);
+      g.connect(this.master);
+      og.connect(this.master);
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + 2.3);
+      overtone.stop(now + 1.2);
+    }
+
+    playCygnusLock() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const chord = [196.0, 246.94, 293.66, 392.0, 493.88, 587.33, 783.99]; // luminous Gmaj9/E shimmer
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 3 ? 'sine' : 'triangle';
+        osc.frequency.value = f * (1 + (i % 2 === 0 ? 0 : 0.0012));
+
+        const g = this.ctx.createGain();
+        const peak = i < 2 ? 0.095 : 0.048 / (i * 0.25 + 0.7);
+        g.gain.setValueAtTime(0.0001, now + i * 0.07);
+        g.gain.linearRampToValueAtTime(peak, now + 0.55 + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 5.8);
+
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.07);
+        osc.stop(now + 6.0);
+      });
+    }
+
     setProximityResonance(amount) {
       if (!this.ready || !this.droneGain) return;
       const clamped = MP.clamp(amount, 0, 1);
