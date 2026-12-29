@@ -158,7 +158,8 @@ html, body {
 .phase5-readout[hidden],
 .phase6-readout[hidden],
 .phase7-readout[hidden],
-.phase8-readout[hidden] {
+.phase8-readout[hidden],
+.phase9-readout[hidden] {
   display: none;
 }
 

@@ -671,6 +671,30 @@
       });
     }
 
+    playHunterChime() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const chord = [110.0, 164.81, 220.0, 277.18, 329.63, 440.0, 659.25]; // majestic A major Orion chord
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 2 ? 'sawtooth' : (i < 4 ? 'triangle' : 'sine');
+        osc.frequency.value = f;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = i < 2 ? 480 : 2200;
+        const g = this.ctx.createGain();
+        const peak = i < 2 ? 0.045 : 0.055 / (i * 0.22 + 0.6);
+        g.gain.setValueAtTime(0.0001, now + i * 0.06);
+        g.gain.linearRampToValueAtTime(peak, now + 0.5 + i * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 5.8);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.06);
+        osc.stop(now + 6.0);
+      });
+    }
+
     setProximityResonance(amount) {
       if (!this.ready || !this.droneGain) return;
       const clamped = MP.clamp(amount, 0, 1);

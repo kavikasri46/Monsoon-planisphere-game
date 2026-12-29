@@ -26,7 +26,8 @@
         <button class="phase-tab" id="tabPhase5" role="tab" aria-selected="false">V</button>
         <button class="phase-tab" id="tabPhase6" role="tab" aria-selected="false">VI</button>
         <button class="phase-tab" id="tabPhase7" role="tab" aria-selected="false">VII</button>
-        <button class="phase-tab" id="tabPhase8" role="tab" aria-selected="false">VIII &middot; Dive</button>
+        <button class="phase-tab" id="tabPhase8" role="tab" aria-selected="false">VIII</button>
+        <button class="phase-tab" id="tabPhase9" role="tab" aria-selected="false">IX &middot; Hunter</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -196,6 +197,19 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase IX) -->
+    <footer class="hud-readout phase9-readout" id="hudReadout9" aria-live="polite" hidden>
+      <div class="ring-status" id="statusHunterL">
+        <span class="status-label">West</span>
+        <span class="status-deg" id="hunterLDeg">—</span>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status" id="statusHunterR">
+        <span class="status-label">East</span>
+        <span class="status-deg" id="hunterRDeg">—</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -216,6 +230,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase6">VI</button>
           <button class="secondary-brass-btn" id="btnJumpPhase7">VII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase8">VIII</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase9">IX</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -330,6 +345,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin8">Dive Below</button>
         <div class="intro-controls-note">Drag Lever Right/Down &middot; Hold &rarr;/D &middot; SPACE / AIR for Breath</div>
+      </div>
+    </div>
+
+    <!-- Phase IX intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay9" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE IX</div>
+        <h2 class="intro-title">Twin Star Wheels</h2>
+        <p class="intro-copy">
+          Two overlapping bronze planisphere rings intersect over the mirror.<br />
+          Spin them simultaneously until the shoulders, belt, and knees<br />
+          of the <strong>Great Hunter</strong> lock together in Orion&rsquo;s glow.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin9">Turn Both Rings</button>
+        <div class="intro-controls-note">A / D (West) &amp; &larr; / &rarr; (East) &middot; Drag / Multi-touch &middot; H for Hint</div>
       </div>
     </div>
 
@@ -582,9 +613,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay8">Dive Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase9">Phase IX: Twin Star Wheels</button>
+          <button class="secondary-brass-btn" id="btnReplay8">Dive Again</button>
           <button class="secondary-brass-btn" id="btnLinger8">Float in the Stillness</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase IX completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay9" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">THE GREAT HUNTER ALIGNED</div>
+        <h2 class="intro-title">Orion Locked</h2>
+        <p class="complete-quote">
+          &ldquo;Two bronze moons cross above the rain;<br />
+          the belt ignites between amber shoulder and blue knee.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime9">0:00</span>
+            <span class="stat-key">Sync Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">8 / 8</span>
+            <span class="stat-key">Orion Stars</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">IX / IX</span>
+            <span class="stat-key">Complete</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay9">Align Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger9">Gaze at Orion</button>
         </div>
       </div>
     </div>
@@ -601,6 +664,7 @@
   <script src="js/phase6.js"></script>
   <script src="js/phase7.js"></script>
   <script src="js/phase8.js"></script>
+  <script src="js/phase9.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   const tabPhase6 = document.getElementById('tabPhase6');
   const tabPhase7 = document.getElementById('tabPhase7');
   const tabPhase8 = document.getElementById('tabPhase8');
+  const tabPhase9 = document.getElementById('tabPhase9');
   const phaseName = document.getElementById('phaseName');
   const whisperHint = document.getElementById('whisperHint');
   const btnHint = document.getElementById('btnHint');
@@ -32,6 +33,7 @@
   const btnJumpPhase6 = document.getElementById('btnJumpPhase6');
   const btnJumpPhase7 = document.getElementById('btnJumpPhase7');
   const btnJumpPhase8 = document.getElementById('btnJumpPhase8');
+  const btnJumpPhase9 = document.getElementById('btnJumpPhase9');
   const btnToPhase2 = document.getElementById('btnToPhase2');
   const btnReplay = document.getElementById('btnReplay');
   const btnLinger = document.getElementById('btnLinger');
@@ -133,6 +135,7 @@
   const introOverlay8 = document.getElementById('introOverlay8');
   const completeOverlay8 = document.getElementById('completeOverlay8');
   const btnBegin8 = document.getElementById('btnBegin8');
+  const btnToPhase9 = document.getElementById('btnToPhase9');
   const btnReplay8 = document.getElementById('btnReplay8');
   const btnLinger8 = document.getElementById('btnLinger8');
   const hudReadout8 = document.getElementById('hudReadout8');
@@ -143,6 +146,19 @@
   const p8Quote = document.getElementById('p8Quote');
   const statTime8 = document.getElementById('statTime8');
   const statClarity8 = document.getElementById('statClarity8');
+
+  // Phase IX overlays & HUD
+  const introOverlay9 = document.getElementById('introOverlay9');
+  const completeOverlay9 = document.getElementById('completeOverlay9');
+  const btnBegin9 = document.getElementById('btnBegin9');
+  const btnReplay9 = document.getElementById('btnReplay9');
+  const btnLinger9 = document.getElementById('btnLinger9');
+  const hudReadout9 = document.getElementById('hudReadout9');
+  const statusHunterL = document.getElementById('statusHunterL');
+  const statusHunterR = document.getElementById('statusHunterR');
+  const hunterLDeg = document.getElementById('hunterLDeg');
+  const hunterRDeg = document.getElementById('hunterRDeg');
+  const statTime9 = document.getElementById('statTime9');
 
   const audio = new MP.MonsoonAudio();
   const props = MP.createSceneProps(20261229);
@@ -196,6 +212,10 @@
   const p7 = MP.Phase7.createState(77041);
   // Phase VIII State
   const p8 = MP.Phase8.createState(88109);
+  // Phase IX State (supports simultaneous multi-touch pointers!)
+  const p9 = MP.Phase9.createState(99017);
+  MP.Phase9.scramble(p9);
+  const p9Pointers = new Map();
 
   let layout1 = MP.computeLayout(window.innerWidth, window.innerHeight);
   let layout2 = MP.Phase2.computeLayout(window.innerWidth, window.innerHeight);
@@ -205,6 +225,7 @@
   let layout6 = MP.Phase6.computeLayout(window.innerWidth, window.innerHeight);
   let layout7 = MP.Phase7.computeLayout(window.innerWidth, window.innerHeight);
   let layout8 = MP.Phase8.computeLayout(window.innerWidth, window.innerHeight);
+  let layout9 = MP.Phase9.computeLayout(window.innerWidth, window.innerHeight);
   let lastFrame = performance.now();
 
   function formatTime(sec) {
@@ -231,6 +252,7 @@
     layout6 = MP.Phase6.computeLayout(w, h);
     layout7 = MP.Phase7.computeLayout(w, h);
     layout8 = MP.Phase8.computeLayout(w, h);
+    layout9 = MP.Phase9.computeLayout(w, h);
   }
 
   // ------------------------------------------------------------------
@@ -247,6 +269,9 @@
     p6.dragWheel = null;
     p7.wheelDrag = false;
     p8.leverDrag = false;
+    p9.dragL = false;
+    p9.dragR = false;
+    p9Pointers.clear();
     canvas.style.cursor = 'default';
 
     tabPhase1.classList.toggle('active', num === 1);
@@ -265,6 +290,8 @@
     tabPhase7.setAttribute('aria-selected', num === 7 ? 'true' : 'false');
     tabPhase8.classList.toggle('active', num === 8);
     tabPhase8.setAttribute('aria-selected', num === 8 ? 'true' : 'false');
+    tabPhase9.classList.toggle('active', num === 9);
+    tabPhase9.setAttribute('aria-selected', num === 9 ? 'true' : 'false');
 
     // Hide all overlays & phase HUD bars first
     introOverlay.hidden = true;
@@ -283,6 +310,8 @@
     completeOverlay7.hidden = true;
     introOverlay8.hidden = true;
     completeOverlay8.hidden = true;
+    introOverlay9.hidden = true;
+    completeOverlay9.hidden = true;
     hudReadout.hidden = true;
     hudReadout2.hidden = true;
     hudReadout3.hidden = true;
@@ -291,6 +320,7 @@
     hudReadout6.hidden = true;
     hudReadout7.hidden = true;
     hudReadout8.hidden = true;
+    hudReadout9.hidden = true;
     audio.setProximityResonance(0);
     audio.setPortalHum(0);
 
@@ -398,7 +428,7 @@
         introOverlay7.hidden = false;
       }
       updatePhase7Whisper();
-    } else {
+    } else if (num === 8) {
       phaseName.textContent = 'Diving for the Submerged';
       btnHint.hidden = true;
       hudReadout8.hidden = false;
@@ -413,6 +443,21 @@
         introOverlay8.hidden = false;
       }
       updatePhase8Whisper();
+    } else {
+      phaseName.textContent = 'Twin Star Wheels';
+      btnHint.hidden = false;
+      hudReadout9.hidden = false;
+      hudReadout9.classList.remove('hidden');
+      audio.setSluiceFlow(0);
+      audio.setRainIntensity(0.24, 2400);
+      if (skipIntro) {
+        MP.Phase9.scramble(p9);
+        p9.mode = 'playing';
+        audio.init();
+      } else if (p9.mode === 'intro') {
+        introOverlay9.hidden = false;
+      }
+      updatePhase9Whisper();
     }
   }
 
@@ -693,6 +738,28 @@
     updatePhase8Whisper();
   }
 
+  function updatePhase9Whisper() {
+    if (currentPhase !== 9) return;
+    if (p9.mode === 'opening' || p9.mode === 'complete') {
+      whisperHint.textContent = 'The Great Hunter stands awake — Orion burns across the rain';
+      whisperHint.classList.add('aligned');
+    } else {
+      whisperHint.textContent = 'Spin West (A/D) & East (←/→) bronze rings together to lock Orion';
+      whisperHint.classList.remove('aligned');
+    }
+  }
+
+  function updateHUD9() {
+    const dL = Math.round((Math.abs(MP.normalizeAngle(p9.angleL)) * 180) / Math.PI);
+    const dR = Math.round((Math.abs(MP.normalizeAngle(p9.angleR)) * 180) / Math.PI);
+    hunterLDeg.textContent = dL <= 4 ? 'LOCK' : `${dL}°`;
+    hunterRDeg.textContent = dR <= 4 ? 'LOCK' : `${dR}°`;
+    statusHunterL.classList.toggle('locked', dL <= 4);
+    statusHunterR.classList.toggle('locked', dR <= 4);
+    hudReadout9.classList.toggle('resonant', dL <= 4 && dR <= 4);
+    updatePhase9Whisper();
+  }
+
   function syncWeirButtons() {
     weirBtns.forEach((btn, i) => btn.classList.toggle('active', p2.selectedGate === i));
   }
@@ -744,6 +811,20 @@
   // ------------------------------------------------------------------
   function onPointerDown(e) {
     audio.init();
+    if (currentPhase === 9) {
+      if (p9.mode !== 'playing') return;
+      const hit = MP.Phase9.hitTest(layout9, e.clientX, e.clientY);
+      if (!hit) return;
+      const center = hit === 'L' ? layout9.left : layout9.right;
+      const ang = Math.atan2(e.clientY - center.y, e.clientX - center.x);
+      p9Pointers.set(e.pointerId, { ring: hit, lastAng: ang });
+      if (hit === 'L') { p9.dragL = true; p9.velL = 0; }
+      else { p9.dragR = true; p9.velR = 0; }
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = 'grabbing';
+      return;
+    }
+
     if (currentPhase === 8) {
       if (p8.mode !== 'playing') return;
       const hit = MP.Phase8.hitTest(layout8, e.clientX, e.clientY);
@@ -890,6 +971,24 @@
   }
 
   function onPointerMove(e) {
+    if (currentPhase === 9) {
+      const entry = p9Pointers.get(e.pointerId);
+      if (entry && p9.mode === 'playing') {
+        const center = entry.ring === 'L' ? layout9.left : layout9.right;
+        const ang = Math.atan2(e.clientY - center.y, e.clientX - center.x);
+        const delta = MP.normalizeAngle(ang - entry.lastAng);
+        entry.lastAng = ang;
+        if (entry.ring === 'L') { p9.angleL += delta; p9.velL = delta * 30; }
+        else { p9.angleR += delta; p9.velR = delta * 30; }
+        return;
+      }
+      if (p9.mode === 'playing' && p9Pointers.size === 0) {
+        p9.hoverRing = MP.Phase9.hitTest(layout9, e.clientX, e.clientY);
+        canvas.style.cursor = p9.hoverRing ? 'grab' : 'default';
+      }
+      return;
+    }
+
     if (currentPhase === 8) {
       if (p8.leverDrag && p8.mode === 'playing' && !p8.surfacing) {
         const delta = ((e.clientX - p8.dragStartX) * 0.8 + (e.clientY - p8.dragStartY) * 0.6) / 135;
@@ -1033,6 +1132,14 @@
   }
 
   function onPointerUp(e) {
+    if (p9Pointers.has(e.pointerId)) {
+      const entry = p9Pointers.get(e.pointerId);
+      p9Pointers.delete(e.pointerId);
+      if (entry.ring === 'L') p9.dragL = false;
+      else p9.dragR = false;
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      canvas.style.cursor = p9.hoverRing ? 'grab' : 'default';
+    }
     if (p8.leverDrag) {
       p8.leverDrag = false;
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
@@ -1078,6 +1185,14 @@
   function onWheel(e) {
     audio.init();
     e.preventDefault();
+    if (currentPhase === 9) {
+      if (p9.mode !== 'playing') return;
+      const target = p9.hoverRing || 'L';
+      const nudge = MP.clamp(e.deltaY, -120, 120) * 0.015;
+      if (target === 'L') p9.velL += nudge;
+      else p9.velR += nudge;
+      return;
+    }
     if (currentPhase === 8) {
       if (p8.mode !== 'playing' || p8.surfacing) return;
       MP.Phase8.setLever(p8, p8.leverVal + MP.clamp(e.deltaY, -120, 120) * 0.0022, audio);
@@ -1151,6 +1266,22 @@
       if (currentPhase === 6 && p6.mode !== 'intro') restartPhase6();
       if (currentPhase === 7 && p7.mode !== 'intro') restartPhase7();
       if (currentPhase === 8 && p8.mode !== 'intro') restartPhase8();
+      if (currentPhase === 9 && p9.mode !== 'intro') restartPhase9();
+      return;
+    }
+
+    if (currentPhase === 9) {
+      if (e.key === 'h' || e.key === 'H') { triggerHint(); return; }
+      if (p9.mode === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        beginPhase9();
+        return;
+      }
+      if (['arrowleft', 'arrowright', 'a', 'd'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        audio.init();
+        state.keysDown.add(e.key.toLowerCase());
+      }
       return;
     }
 
@@ -1368,6 +1499,8 @@
       state.hintPulse = 1.0;
     } else if (currentPhase === 4 && p4.mode === 'playing') {
       p4.hintPulse = 1.0;
+    } else if (currentPhase === 9 && p9.mode === 'playing') {
+      p9.hintPulse = 1.0;
     } else {
       return;
     }
@@ -1469,6 +1602,17 @@
     updatePhase8Whisper();
   }
 
+  function beginPhase9() {
+    audio.init();
+    p9.mode = 'playing';
+    introOverlay9.classList.add('fading');
+    setTimeout(() => {
+      introOverlay9.hidden = true;
+      introOverlay9.classList.remove('fading');
+    }, 580);
+    updatePhase9Whisper();
+  }
+
   function restartPhase1() {
     audio.init();
     completeOverlay.hidden = true;
@@ -1540,6 +1684,15 @@
     MP.Phase8.reset(p8);
     p8.mode = 'playing';
     updatePhase8Whisper();
+  }
+
+  function restartPhase9() {
+    audio.init();
+    completeOverlay9.hidden = true;
+    introOverlay9.hidden = true;
+    MP.Phase9.scramble(p9);
+    p9.mode = 'playing';
+    updatePhase9Whisper();
   }
 
   // ------------------------------------------------------------------
@@ -1739,7 +1892,7 @@
       );
       updateHUD7();
       MP.Phase7.render(ctx, p7, layout7);
-    } else {
+    } else if (currentPhase === 8) {
       MP.Phase8.step(
         p8, dt, layout8, audio, state.keysDown,
         () => {
@@ -1763,6 +1916,13 @@
       );
       updateHUD8();
       MP.Phase8.render(ctx, p8, layout8);
+    } else {
+      MP.Phase9.step(p9, dt, layout9, audio, state.keysDown, () => {
+        statTime9.textContent = formatTime(p9.playElapsed);
+        completeOverlay9.hidden = false;
+      });
+      updateHUD9();
+      MP.Phase9.render(ctx, p9, layout9);
     }
 
     requestAnimationFrame(frame);
@@ -1786,6 +1946,7 @@
   tabPhase6.addEventListener('click', () => switchToPhase(6));
   tabPhase7.addEventListener('click', () => switchToPhase(7));
   tabPhase8.addEventListener('click', () => switchToPhase(8));
+  tabPhase9.addEventListener('click', () => switchToPhase(9));
   btnBegin.addEventListener('click', beginPhase1);
   btnJumpPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnJumpPhase3.addEventListener('click', () => switchToPhase(3, false));
@@ -1794,6 +1955,7 @@
   btnJumpPhase6.addEventListener('click', () => switchToPhase(6, false));
   btnJumpPhase7.addEventListener('click', () => switchToPhase(7, false));
   btnJumpPhase8.addEventListener('click', () => switchToPhase(8, false));
+  btnJumpPhase9.addEventListener('click', () => switchToPhase(9, false));
   btnToPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnToPhase3.addEventListener('click', () => switchToPhase(3, false));
   btnToPhase4.addEventListener('click', () => switchToPhase(4, false));
@@ -1801,6 +1963,7 @@
   btnToPhase6.addEventListener('click', () => switchToPhase(6, false));
   btnToPhase7.addEventListener('click', () => switchToPhase(7, false));
   btnToPhase8.addEventListener('click', () => switchToPhase(8, false));
+  btnToPhase9.addEventListener('click', () => switchToPhase(9, false));
   btnBegin2.addEventListener('click', beginPhase2);
   btnBegin3.addEventListener('click', beginPhase3);
   btnBegin4.addEventListener('click', beginPhase4);
@@ -1808,6 +1971,7 @@
   btnBegin6.addEventListener('click', beginPhase6);
   btnBegin7.addEventListener('click', beginPhase7);
   btnBegin8.addEventListener('click', beginPhase8);
+  btnBegin9.addEventListener('click', beginPhase9);
   btnReplay.addEventListener('click', restartPhase1);
   btnReplay2.addEventListener('click', restartPhase2);
   btnReplay3.addEventListener('click', restartPhase3);
@@ -1816,6 +1980,7 @@
   btnReplay6.addEventListener('click', restartPhase6);
   btnReplay7.addEventListener('click', restartPhase7);
   btnReplay8.addEventListener('click', restartPhase8);
+  btnReplay9.addEventListener('click', restartPhase9);
   btnClutchHud.addEventListener('click', () => {
     if (currentPhase === 6 && p6.mode === 'playing') {
       audio.init();
@@ -1849,6 +2014,9 @@
   btnLinger8.addEventListener('click', () => {
     completeOverlay8.hidden = true;
   });
+  btnLinger9.addEventListener('click', () => {
+    completeOverlay9.hidden = true;
+  });
   btnHint.addEventListener('click', triggerHint);
   btnAudio.addEventListener('click', toggleAudio);
   btnReset.addEventListener('click', () => {
@@ -1859,7 +2027,8 @@
     else if (currentPhase === 5) restartPhase5();
     else if (currentPhase === 6) restartPhase6();
     else if (currentPhase === 7) restartPhase7();
-    else restartPhase8();
+    else if (currentPhase === 8) restartPhase8();
+    else restartPhase9();
   });
   weirBtns.forEach((btn) => {
     btn.addEventListener('click', () => selectGate(Number(btn.dataset.gate)));
