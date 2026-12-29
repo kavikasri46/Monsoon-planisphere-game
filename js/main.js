@@ -23,6 +23,7 @@
   const tabPhase16 = document.getElementById('tabPhase16');
   const tabPhase17 = document.getElementById('tabPhase17');
   const tabPhase18 = document.getElementById('tabPhase18');
+  const tabPhase19 = document.getElementById('tabPhase19');
   const phaseName = document.getElementById('phaseName');
   const whisperHint = document.getElementById('whisperHint');
   const btnHint = document.getElementById('btnHint');
@@ -52,6 +53,7 @@
   const btnJumpPhase16 = document.getElementById('btnJumpPhase16');
   const btnJumpPhase17 = document.getElementById('btnJumpPhase17');
   const btnJumpPhase18 = document.getElementById('btnJumpPhase18');
+  const btnJumpPhase19 = document.getElementById('btnJumpPhase19');
   const btnToPhase2 = document.getElementById('btnToPhase2');
   const btnReplay = document.getElementById('btnReplay');
   const btnLinger = document.getElementById('btnLinger');
@@ -282,11 +284,27 @@
   const introOverlay18 = document.getElementById('introOverlay18');
   const completeOverlay18 = document.getElementById('completeOverlay18');
   const btnBegin18 = document.getElementById('btnBegin18');
+  const btnToPhase19 = document.getElementById('btnToPhase19');
   const btnReplay18 = document.getElementById('btnReplay18');
   const btnLinger18 = document.getElementById('btnLinger18');
   const hudReadout18 = document.getElementById('hudReadout18');
   const qPips = [document.getElementById('qPip0'), document.getElementById('qPip1'), document.getElementById('qPip2'), document.getElementById('qPip3')];
   const statTime18 = document.getElementById('statTime18');
+
+  // Phase XIX overlays & HUD
+  const introOverlay19 = document.getElementById('introOverlay19');
+  const completeOverlay19 = document.getElementById('completeOverlay19');
+  const btnBegin19 = document.getElementById('btnBegin19');
+  const btnReplay19 = document.getElementById('btnReplay19');
+  const btnLinger19 = document.getElementById('btnLinger19');
+  const hudReadout19 = document.getElementById('hudReadout19');
+  const p19Timer = document.getElementById('p19Timer');
+  const p19Depth = document.getElementById('p19Depth');
+  const p19Kicker = document.getElementById('p19Kicker');
+  const p19Title = document.getElementById('p19Title');
+  const p19Quote = document.getElementById('p19Quote');
+  const statTime19 = document.getElementById('statTime19');
+  const statValves19 = document.getElementById('statValves19');
 
   const audio = new MP.MonsoonAudio();
   const props = MP.createSceneProps(20261229);
@@ -367,6 +385,8 @@
   // Phase XVIII State
   const p18 = MP.Phase18.createState(18049);
   MP.Phase18.reset(p18);
+  // Phase XIX State
+  const p19 = MP.Phase19.createState(19067);
 
   let layout1 = MP.computeLayout(window.innerWidth, window.innerHeight);
   let layout2 = MP.Phase2.computeLayout(window.innerWidth, window.innerHeight);
@@ -386,6 +406,7 @@
   let layout16 = MP.Phase16.computeLayout(window.innerWidth, window.innerHeight);
   let layout17 = MP.Phase17.computeLayout(window.innerWidth, window.innerHeight);
   let layout18 = MP.Phase18.computeLayout(window.innerWidth, window.innerHeight);
+  let layout19 = MP.Phase19.computeLayout(window.innerWidth, window.innerHeight);
   let lastFrame = performance.now();
 
   function formatTime(sec) {
@@ -422,6 +443,7 @@
     layout16 = MP.Phase16.computeLayout(w, h);
     layout17 = MP.Phase17.computeLayout(w, h);
     layout18 = MP.Phase18.computeLayout(w, h);
+    layout19 = MP.Phase19.computeLayout(w, h);
   }
 
   // ------------------------------------------------------------------
@@ -486,6 +508,8 @@
     tabPhase17.setAttribute('aria-selected', num === 17 ? 'true' : 'false');
     tabPhase18.classList.toggle('active', num === 18);
     tabPhase18.setAttribute('aria-selected', num === 18 ? 'true' : 'false');
+    tabPhase19.classList.toggle('active', num === 19);
+    tabPhase19.setAttribute('aria-selected', num === 19 ? 'true' : 'false');
 
     // Hide all overlays & phase HUD bars first
     introOverlay.hidden = true;
@@ -524,6 +548,8 @@
     completeOverlay17.hidden = true;
     introOverlay18.hidden = true;
     completeOverlay18.hidden = true;
+    introOverlay19.hidden = true;
+    completeOverlay19.hidden = true;
     hudReadout.hidden = true;
     hudReadout2.hidden = true;
     hudReadout3.hidden = true;
@@ -542,6 +568,7 @@
     hudReadout16.hidden = true;
     hudReadout17.hidden = true;
     hudReadout18.hidden = true;
+    hudReadout19.hidden = true;
     audio.setProximityResonance(0);
     audio.setPortalHum(0);
 
@@ -764,7 +791,7 @@
       if (skipIntro) { MP.Phase17.reset(p17, layout17); p17.mode = 'playing'; audio.init(); }
       else if (p17.mode === 'intro') introOverlay17.hidden = false;
       updatePhase17Whisper();
-    } else {
+    } else if (num === 18) {
       phaseName.textContent = 'Quadruple Constellation Mask';
       btnHint.hidden = true;
       hudReadout18.hidden = false;
@@ -774,6 +801,16 @@
       if (skipIntro) { MP.Phase18.reset(p18); p18.mode = 'playing'; audio.init(); }
       else if (p18.mode === 'intro') introOverlay18.hidden = false;
       updatePhase18Whisper();
+    } else {
+      phaseName.textContent = 'The Thunder-Clap Countdown';
+      btnHint.hidden = true;
+      hudReadout19.hidden = false;
+      hudReadout19.classList.remove('hidden');
+      audio.setSluiceFlow(0.6);
+      audio.setRainIntensity(0.62, 3700);
+      if (skipIntro) { MP.Phase19.reset(p19, audio); p19.mode = 'playing'; audio.init(); }
+      else if (p19.mode === 'intro') introOverlay19.hidden = false;
+      updatePhase19Whisper();
     }
   }
 
@@ -1224,6 +1261,23 @@
     updatePhase18Whisper();
   }
 
+  function updatePhase19Whisper() {
+    if (currentPhase !== 19) return;
+    whisperHint.textContent = p19.mode === 'won'
+      ? 'Stepwell saved — master valves opened between thunder-claps'
+      : (p19.mode === 'failed' ? 'Water reached the master valves — try again' : 'Pull Valves I, II & III (click or 1–3) before 0.0s!');
+    whisperHint.classList.toggle('aligned', p19.mode === 'won');
+  }
+
+  function updateHUD19() {
+    p19Timer.textContent = `${p19.timeLeft.toFixed(1)}s`;
+    p19Timer.classList.toggle('warn', p19.mode === 'playing' && p19.timeLeft < 5.0);
+    p19Timer.classList.toggle('safe', p19.mode === 'won');
+    p19Depth.textContent = `${Math.round(p19.waterLevel * 100)}%`;
+    hudReadout19.classList.toggle('resonant', p19.mode === 'won');
+    updatePhase19Whisper();
+  }
+
   function syncWeirButtons() {
     weirBtns.forEach((btn, i) => btn.classList.toggle('active', p2.selectedGate === i));
   }
@@ -1275,6 +1329,13 @@
   // ------------------------------------------------------------------
   function onPointerDown(e) {
     audio.init();
+    if (currentPhase === 19) {
+      if (p19.mode !== 'playing') return;
+      const idx = MP.Phase19.hitTest(layout19, e.clientX, e.clientY);
+      if (idx !== -1) MP.Phase19.pullValve(p19, idx, audio);
+      return;
+    }
+
     if (currentPhase === 18) {
       if (p18.mode !== 'playing') return;
       const ri = MP.Phase18.hitTest(p18, layout18, e.clientX, e.clientY);
@@ -1532,6 +1593,14 @@
   }
 
   function onPointerMove(e) {
+    if (currentPhase === 19) {
+      if (p19.mode === 'playing') {
+        p19.hoverIdx = MP.Phase19.hitTest(layout19, e.clientX, e.clientY);
+        canvas.style.cursor = p19.hoverIdx !== -1 ? 'pointer' : 'default';
+      }
+      return;
+    }
+
     if (currentPhase === 18) {
       if (p18.dragRing !== -1 && p18.mode === 'playing') {
         const ang = Math.atan2(e.clientY - layout18.cy, e.clientX - layout18.cx);
@@ -1991,6 +2060,13 @@
       if (currentPhase === 16 && p16.mode !== 'intro') restartPhase16();
       if (currentPhase === 17 && p17.mode !== 'intro') restartPhase17();
       if (currentPhase === 18 && p18.mode !== 'intro') restartPhase18();
+      if (currentPhase === 19 && p19.mode !== 'intro') restartPhase19();
+      return;
+    }
+
+    if (currentPhase === 19) {
+      if (p19.mode === 'intro' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); beginPhase19(); return; }
+      if (['1', '2', '3'].includes(e.key)) { MP.Phase19.pullValve(p19, Number(e.key) - 1, audio); return; }
       return;
     }
 
@@ -2508,6 +2584,15 @@
     updatePhase18Whisper();
   }
 
+  function beginPhase19() {
+    audio.init();
+    MP.Phase19.reset(p19, audio);
+    p19.mode = 'playing';
+    introOverlay19.classList.add('fading');
+    setTimeout(() => { introOverlay19.hidden = true; introOverlay19.classList.remove('fading'); }, 520);
+    updatePhase19Whisper();
+  }
+
   function restartPhase1() {
     audio.init();
     completeOverlay.hidden = true;
@@ -2669,6 +2754,15 @@
     MP.Phase18.reset(p18);
     p18.mode = 'playing';
     updatePhase18Whisper();
+  }
+
+  function restartPhase19() {
+    audio.init();
+    completeOverlay19.hidden = true;
+    introOverlay19.hidden = true;
+    MP.Phase19.reset(p19, audio);
+    p19.mode = 'playing';
+    updatePhase19Whisper();
   }
 
   // ------------------------------------------------------------------
@@ -2966,13 +3060,31 @@
       });
       updateHUD17();
       MP.Phase17.render(ctx, p17, layout17);
-    } else {
+    } else if (currentPhase === 18) {
       MP.Phase18.step(p18, dt, layout18, audio, state.keysDown, () => {
         statTime18.textContent = formatTime(p18.playElapsed);
         completeOverlay18.hidden = false;
       });
       updateHUD18();
       MP.Phase18.render(ctx, p18, layout18);
+    } else {
+      MP.Phase19.step(
+        p19, dt, layout19, audio, state.keysDown,
+        () => {
+          p19Kicker.textContent = 'VALVES OPEN'; p19Title.textContent = 'Stepwell Saved';
+          p19Quote.innerHTML = '&ldquo;Between thunder-claps the ancient stone held;<br />every master valve answered in bronze.&rdquo;';
+          statTime19.textContent = `${p19.timeLeft.toFixed(1)}s`; statValves19.textContent = '3 / 3';
+          btnReplay19.textContent = 'Brace Again'; completeOverlay19.hidden = false;
+        },
+        () => {
+          p19Kicker.textContent = 'STEPWELL FLOODED'; p19Title.textContent = 'Countdown Expired';
+          p19Quote.innerHTML = '&ldquo;Rising lines touched the master valves.<br />Throw all three right away with keys 1–3.&rdquo;';
+          statTime19.textContent = '0.0s'; statValves19.textContent = `${p19.valves.filter(Boolean).length} / 3`;
+          btnReplay19.textContent = 'Retry'; completeOverlay19.hidden = false;
+        }
+      );
+      updateHUD19();
+      MP.Phase19.render(ctx, p19, layout19);
     }
 
     requestAnimationFrame(frame);
@@ -3006,6 +3118,7 @@
   tabPhase16.addEventListener('click', () => switchToPhase(16));
   tabPhase17.addEventListener('click', () => switchToPhase(17));
   tabPhase18.addEventListener('click', () => switchToPhase(18));
+  tabPhase19.addEventListener('click', () => switchToPhase(19));
   btnBegin.addEventListener('click', beginPhase1);
   btnJumpPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnJumpPhase3.addEventListener('click', () => switchToPhase(3, false));
@@ -3024,6 +3137,7 @@
   btnJumpPhase16.addEventListener('click', () => switchToPhase(16, false));
   btnJumpPhase17.addEventListener('click', () => switchToPhase(17, false));
   btnJumpPhase18.addEventListener('click', () => switchToPhase(18, false));
+  btnJumpPhase19.addEventListener('click', () => switchToPhase(19, false));
   btnToPhase2.addEventListener('click', () => switchToPhase(2, false));
   btnToPhase3.addEventListener('click', () => switchToPhase(3, false));
   btnToPhase4.addEventListener('click', () => switchToPhase(4, false));
@@ -3041,6 +3155,7 @@
   btnToPhase16.addEventListener('click', () => switchToPhase(16, false));
   btnToPhase17.addEventListener('click', () => switchToPhase(17, false));
   btnToPhase18.addEventListener('click', () => switchToPhase(18, false));
+  btnToPhase19.addEventListener('click', () => switchToPhase(19, false));
   btnBegin2.addEventListener('click', beginPhase2);
   btnBegin3.addEventListener('click', beginPhase3);
   btnBegin4.addEventListener('click', beginPhase4);
@@ -3058,6 +3173,7 @@
   btnBegin16.addEventListener('click', beginPhase16);
   btnBegin17.addEventListener('click', beginPhase17);
   btnBegin18.addEventListener('click', beginPhase18);
+  btnBegin19.addEventListener('click', beginPhase19);
   btnReplay.addEventListener('click', restartPhase1);
   btnReplay2.addEventListener('click', restartPhase2);
   btnReplay3.addEventListener('click', restartPhase3);
@@ -3076,6 +3192,7 @@
   btnReplay16.addEventListener('click', restartPhase16);
   btnReplay17.addEventListener('click', restartPhase17);
   btnReplay18.addEventListener('click', restartPhase18);
+  btnReplay19.addEventListener('click', restartPhase19);
   btnClutchHud.addEventListener('click', () => {
     if (currentPhase === 6 && p6.mode === 'playing') {
       audio.init();
@@ -3139,6 +3256,9 @@
   btnLinger18.addEventListener('click', () => {
     completeOverlay18.hidden = true;
   });
+  btnLinger19.addEventListener('click', () => {
+    completeOverlay19.hidden = true;
+  });
   btnHint.addEventListener('click', triggerHint);
   btnAudio.addEventListener('click', toggleAudio);
   btnReset.addEventListener('click', () => {
@@ -3159,7 +3279,8 @@
     else if (currentPhase === 15) restartPhase15();
     else if (currentPhase === 16) restartPhase16();
     else if (currentPhase === 17) restartPhase17();
-    else restartPhase18();
+    else if (currentPhase === 18) restartPhase18();
+    else restartPhase19();
   });
   weirBtns.forEach((btn) => {
     btn.addEventListener('click', () => selectGate(Number(btn.dataset.gate)));
