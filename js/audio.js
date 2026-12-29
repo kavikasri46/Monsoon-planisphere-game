@@ -695,6 +695,49 @@
       });
     }
 
+    playSpillwayBlast() {
+      if (!this.ready || this.muted || !this.noiseBuffer || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+
+      // Heavy iron sluice gate slam
+      const slam = this.ctx.createOscillator();
+      slam.type = 'sawtooth';
+      slam.frequency.setValueAtTime(110, now);
+      slam.frequency.exponentialRampToValueAtTime(38, now + 0.35);
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 340;
+      const sg = this.ctx.createGain();
+      sg.gain.setValueAtTime(0.0001, now);
+      sg.gain.linearRampToValueAtTime(0.24, now + 0.015);
+      sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      slam.connect(lp);
+      lp.connect(sg);
+      sg.connect(this.master);
+      slam.start(now);
+      slam.stop(now + 0.48);
+
+      // Thunderous rushing muddy spillway torrent
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      src.loop = true;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'lowpass';
+      bp.frequency.setValueAtTime(420, now);
+      bp.frequency.linearRampToValueAtTime(1850, now + 0.9);
+      bp.frequency.exponentialRampToValueAtTime(640, now + 4.8);
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, now);
+      ng.gain.linearRampToValueAtTime(0.46, now + 0.25);
+      ng.gain.setValueAtTime(0.38, now + 2.8);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
+      src.connect(bp);
+      bp.connect(ng);
+      ng.connect(this.master);
+      src.start(now);
+      src.stop(now + 5.4);
+    }
+
     setProximityResonance(amount) {
       if (!this.ready || !this.droneGain) return;
       const clamped = MP.clamp(amount, 0, 1);

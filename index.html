@@ -27,7 +27,8 @@
         <button class="phase-tab" id="tabPhase6" role="tab" aria-selected="false">VI</button>
         <button class="phase-tab" id="tabPhase7" role="tab" aria-selected="false">VII</button>
         <button class="phase-tab" id="tabPhase8" role="tab" aria-selected="false">VIII</button>
-        <button class="phase-tab" id="tabPhase9" role="tab" aria-selected="false">IX &middot; Hunter</button>
+        <button class="phase-tab" id="tabPhase9" role="tab" aria-selected="false">IX</button>
+        <button class="phase-tab" id="tabPhase10" role="tab" aria-selected="false">X &middot; Release</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -210,6 +211,19 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase X) -->
+    <footer class="hud-readout phase10-readout" id="hudReadout10" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Lever</span>
+        <span class="status-deg" id="p10LeverPct">0%</span>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active">
+        <span class="status-label">Cleared</span>
+        <span class="status-deg" id="p10CleanPct">0%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -231,6 +245,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase7">VII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase8">VIII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase9">IX</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase10">X</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -361,6 +376,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin9">Turn Both Rings</button>
         <div class="intro-controls-note">A / D (West) &amp; &larr; / &rarr; (East) &middot; Drag / Multi-touch &middot; H for Hint</div>
+      </div>
+    </div>
+
+    <!-- Phase X intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay10" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE X</div>
+        <h2 class="intro-title">Sluice Gate Release</h2>
+        <p class="intro-copy">
+          The final emergency spillway stands armed above the sunken bronze wheel.<br />
+          Remove the safety pin and pull the heavy crimson lever all the way down<br />
+          to rush muddy floodwater down the chute and restore the mechanism below.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin10">Take the Emergency Lever</button>
+        <div class="intro-controls-note">Click PIN 1 &middot; Pull Lever Down &middot; Scroll / Hold &darr; or S</div>
       </div>
     </div>
 
@@ -645,9 +676,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay9">Align Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase10">Phase X: Sluice Gate Release</button>
+          <button class="secondary-brass-btn" id="btnReplay9">Align Again</button>
           <button class="secondary-brass-btn" id="btnLinger9">Gaze at Orion</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase X grand anthology finale card -->
+    <div class="overlay complete-overlay" id="completeOverlay10" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; COMPLETE</div>
+        <h2 class="intro-title">Mechanism Restored</h2>
+        <p class="complete-quote">
+          &ldquo;Mud yields to the roaring spillway;<br />
+          from first sluice to tenth gate, the bronze remembers the stars.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime10">0:00</span>
+            <span class="stat-key">Release Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">100%</span>
+            <span class="stat-key">Silt Cleared</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">X / X</span>
+            <span class="stat-key">Anthology</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay10">Release Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger10">Watch the Spillway</button>
         </div>
       </div>
     </div>
@@ -665,6 +728,7 @@
   <script src="js/phase7.js"></script>
   <script src="js/phase8.js"></script>
   <script src="js/phase9.js"></script>
+  <script src="js/phase10.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
