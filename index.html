@@ -42,6 +42,7 @@
         <button class="phase-tab" id="tabPhase21" role="tab" aria-selected="false">XXI</button>
         <button class="phase-tab" id="tabPhase22" role="tab" aria-selected="false">XXII</button>
         <button class="phase-tab" id="tabPhase23" role="tab" aria-selected="false">XXIII</button>
+        <button class="phase-tab" id="tabPhase24" role="tab" aria-selected="false">XXIV</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -356,6 +357,16 @@
       <div class="ring-status active"><span class="status-label">Harmony</span><span class="status-deg" id="p23HarmonyPct">12%</span></div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XXIV) -->
+    <footer class="hud-readout phase24-readout" id="hudReadout24" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Tiers</span>
+        <div class="terrace-pips"><span class="tpip" id="p24Pip0"></span><span class="tpip" id="p24Pip1"></span><span class="tpip" id="p24Pip2"></span><span class="tpip" id="p24Pip3"></span></div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active"><span class="status-label">Sluice</span><span class="status-deg" id="p24SluicePct">28%</span></div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -391,6 +402,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase21">XXI</button>
           <button class="secondary-brass-btn" id="btnJumpPhase22">XXII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase23">XXIII</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase24">XXIV</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -735,6 +747,21 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin23">Command the Terrace</button>
         <div class="intro-controls-note">Drag Rings &middot; Keys 1–4 / Tab &amp; Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase XXIV intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay24" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XXIV</div>
+        <h2 class="intro-title">Final Constellation Lock</h2>
+        <p class="intro-copy">
+          Deep floodwater surges past the open emergency sluices.<br />
+          Lock every constellation tier north so Ursa, Cygnus, Orion, and Serpens burn brilliantly through the rushing dark!
+        </p>
+        <button class="primary-brass-btn" id="btnBegin24">Ignite Final Lock</button>
+        <div class="intro-controls-note">Drag Tiers &middot; Keys 1–4 / Tab &amp; Arrows</div>
       </div>
     </div>
 
@@ -1350,9 +1377,32 @@
           <div class="stat"><span class="stat-val">XXIII / XXIII</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay23">Align Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase24">Phase XXIV: Final Lock</button>
+          <button class="secondary-brass-btn" id="btnReplay23">Align Again</button>
           <button class="secondary-brass-btn" id="btnLinger23">Watch the Astrolabe</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XXIV completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay24" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XXIV / XXIV</div>
+        <h2 class="intro-title">Final Constellation Locked</h2>
+        <p class="complete-quote">
+          &ldquo;Every tier aligned, every star burning through deep water,<br />
+          as the open emergency sluices roar back to calm.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime24">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">4 / 4</span><span class="stat-key">Tiers</span></div>
+          <div class="stat"><span class="stat-val">XXIV / XXIV</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay24">Lock Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger24">Watch the Sluices</button>
         </div>
       </div>
     </div>
@@ -1384,6 +1434,7 @@
   <script src="js/phase21.js"></script>
   <script src="js/phase22.js"></script>
   <script src="js/phase23.js"></script>
+  <script src="js/phase24.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
