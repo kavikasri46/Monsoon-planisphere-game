@@ -39,6 +39,8 @@
         <button class="phase-tab" id="tabPhase18" role="tab" aria-selected="false">XVIII</button>
         <button class="phase-tab" id="tabPhase19" role="tab" aria-selected="false">XIX</button>
         <button class="phase-tab" id="tabPhase20" role="tab" aria-selected="false">XX</button>
+        <button class="phase-tab" id="tabPhase21" role="tab" aria-selected="false">XXI</button>
+        <button class="phase-tab" id="tabPhase22" role="tab" aria-selected="false">XXII</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -325,6 +327,24 @@
       <div class="ring-status active"><span class="status-label">Upper/Mid</span><span class="status-deg" id="p20Levels">92/44</span></div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XXI) -->
+    <footer class="hud-readout phase21-readout" id="hudReadout21" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Poles</span>
+        <div class="terrace-pips"><span class="tpip" id="p21Pip0"></span><span class="tpip" id="p21Pip1"></span><span class="tpip" id="p21Pip2"></span></div>
+      </div>
+    </footer>
+
+    <!-- Diegetic bottom alignment strip (Phase XXII) -->
+    <footer class="hud-readout phase22-readout" id="hudReadout22" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Shards</span>
+        <div class="terrace-pips"><span class="tpip" id="p22Pip0"></span><span class="tpip" id="p22Pip1"></span><span class="tpip" id="p22Pip2"></span></div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active"><span class="status-label">Stability</span><span class="status-deg" id="p22StabPct">25%</span></div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -357,6 +377,8 @@
           <button class="secondary-brass-btn" id="btnJumpPhase18">XVIII</button>
           <button class="secondary-brass-btn" id="btnJumpPhase19">XIX</button>
           <button class="secondary-brass-btn" id="btnJumpPhase20">XX</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase21">XXI</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase22">XXII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -656,6 +678,36 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin20">Begin the Race</button>
         <div class="intro-controls-note">Click Sluices or Keys 1 &amp; 2</div>
+      </div>
+    </div>
+
+    <!-- Phase XXI intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay21" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XXI</div>
+        <h2 class="intro-title">The Sunken Observatory</h2>
+        <p class="intro-copy">
+          Only the uppermost terrace remains dry.<br />
+          Operate the three submerged bronze levers using long wooden poles through churning rainwater (click repeatedly or press <strong>1–3</strong>).
+        </p>
+        <button class="primary-brass-btn" id="btnBegin21">Take the Poles</button>
+        <div class="intro-controls-note">Click Poles I–III &middot; Keys 1, 2, 3</div>
+      </div>
+    </div>
+
+    <!-- Phase XXII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay22" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XXII</div>
+        <h2 class="intro-title">Portal Interference</h2>
+        <p class="intro-copy">
+          Wild storm winds whip through the paddy fields while partially aligned star masks fracture into flickering arcs.<br />
+          Stabilize all three shards straight north before the gusts pull them off-axis!
+        </p>
+        <button class="primary-brass-btn" id="btnBegin22">Stabilize the Portal</button>
+        <div class="intro-controls-note">Drag Shards &middot; Keys 1–3 / Tab &amp; Arrows</div>
       </div>
     </div>
 
@@ -1202,9 +1254,55 @@
           <div class="stat"><span class="stat-val">XX / XX</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay20">Race Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase21">Phase XXI: Observatory</button>
+          <button class="secondary-brass-btn" id="btnReplay20">Race Again</button>
           <button class="secondary-brass-btn" id="btnLinger20">Watch the Terraces</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XXI grand finale card -->
+    <div class="overlay complete-overlay" id="completeOverlay21" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XXI / XXI</div>
+        <h2 class="intro-title">Observatory Unlocked</h2>
+        <p class="complete-quote">
+          &ldquo;Timber bent beneath the churning dark,<br />
+          and the sunken bronze answered from the deep.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime21">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">3 / 3</span><span class="stat-key">Levers</span></div>
+          <div class="stat"><span class="stat-val">XXI / XXI</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnToPhase22">Phase XXII: Interference</button>
+          <button class="secondary-brass-btn" id="btnReplay21">Pry Again</button>
+          <button class="secondary-brass-btn" id="btnLinger21">Watch the Courtyard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XXII completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay22" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XXII / XXII</div>
+        <h2 class="intro-title">Interference Cleared</h2>
+        <p class="complete-quote">
+          &ldquo;Through bending rice and broken lightning,<br />
+          three fractured arcs grew steady as one star.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime22">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">100%</span><span class="stat-key">Stability</span></div>
+          <div class="stat"><span class="stat-val">XXII / XXII</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay22">Stabilize Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger22">Watch the Portal</button>
         </div>
       </div>
     </div>
@@ -1233,6 +1331,8 @@
   <script src="js/phase18.js"></script>
   <script src="js/phase19.js"></script>
   <script src="js/phase20.js"></script>
+  <script src="js/phase21.js"></script>
+  <script src="js/phase22.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -170,7 +170,9 @@ html, body {
 .phase17-readout[hidden],
 .phase18-readout[hidden],
 .phase19-readout[hidden],
-.phase20-readout[hidden] {
+.phase20-readout[hidden],
+.phase21-readout[hidden],
+.phase22-readout[hidden] {
   display: none;
 }
 
