@@ -154,7 +154,8 @@ html, body {
 .hud-readout[hidden],
 .phase2-readout[hidden],
 .phase3-readout[hidden],
-.phase4-readout[hidden] {
+.phase4-readout[hidden],
+.phase5-readout[hidden] {
   display: none;
 }
 

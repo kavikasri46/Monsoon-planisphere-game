@@ -14,6 +14,8 @@
       this.droneGain = null;
       this.droneOscA = null;
       this.droneOscB = null;
+      this.portalGain = null;
+      this.portalOsc = null;
       this.muted = false;
       this.ready = false;
       this.lastTickAt = 0;
@@ -132,6 +134,22 @@
       this.droneGain = droneGain;
       this.droneOscA = oscA;
       this.droneOscB = oscB;
+
+      // Ethereal Phase V sky-vortex hum
+      const pGain = ctx.createGain();
+      pGain.gain.value = 0.0001;
+      const pOsc = ctx.createOscillator();
+      pOsc.type = 'sine';
+      pOsc.frequency.value = 293.66; // D4 ethereal eye
+      const pLP = ctx.createBiquadFilter();
+      pLP.type = 'lowpass';
+      pLP.frequency.value = 920;
+      pOsc.connect(pLP);
+      pLP.connect(pGain);
+      pGain.connect(master);
+      pOsc.start();
+      this.portalGain = pGain;
+      this.portalOsc = pOsc;
 
       this.ready = true;
     }
@@ -403,6 +421,73 @@
         g.connect(this.master);
         osc.start(now + i * 0.07);
         osc.stop(now + 6.0);
+      });
+    }
+
+    playBoltLock(side = 0) {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const thud = this.ctx.createOscillator();
+      thud.type = 'sawtooth';
+      thud.frequency.setValueAtTime(side === 0 ? 150 : 172, now);
+      thud.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 420;
+
+      const tg = this.ctx.createGain();
+      tg.gain.setValueAtTime(0.0001, now);
+      tg.gain.linearRampToValueAtTime(0.18, now + 0.008);
+      tg.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+      thud.connect(lp);
+      lp.connect(tg);
+      tg.connect(this.master);
+      thud.start(now);
+      thud.stop(now + 0.24);
+
+      // Clean bronze seat chime
+      const bell = this.ctx.createOscillator();
+      bell.type = 'sine';
+      bell.frequency.value = side === 0 ? 440 : 554.37;
+      const bg = this.ctx.createGain();
+      bg.gain.setValueAtTime(0.0001, now + 0.04);
+      bg.gain.linearRampToValueAtTime(0.08, now + 0.06);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      bell.connect(bg);
+      bg.connect(this.master);
+      bell.start(now + 0.04);
+      bell.stop(now + 1.5);
+    }
+
+    setPortalHum(intensity = 0) {
+      if (!this.ready || !this.portalGain || !this.portalOsc) return;
+      const c = MP.clamp(intensity, 0, 1);
+      const now = this.ctx.currentTime;
+      this.portalGain.gain.setTargetAtTime(0.0001 + c * c * 0.09, now, 0.2);
+      this.portalOsc.frequency.setTargetAtTime(220 + c * 110, now, 0.25);
+    }
+
+    playPortalIgnition() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      // Luminous rising Dmaj9 portal chord
+      const chord = [146.83, 220.0, 293.66, 369.99, 440.0, 554.37, 587.33];
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 2 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f * 0.96, now + i * 0.06);
+        osc.frequency.exponentialRampToValueAtTime(f, now + 0.9 + i * 0.06);
+        const g = this.ctx.createGain();
+        const peak = i < 2 ? 0.11 : 0.052 / (i * 0.22 + 0.7);
+        g.gain.setValueAtTime(0.0001, now + i * 0.06);
+        g.gain.linearRampToValueAtTime(peak, now + 0.65 + i * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 6.4);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.06);
+        osc.stop(now + 6.6);
       });
     }
 

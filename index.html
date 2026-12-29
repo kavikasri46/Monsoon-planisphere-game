@@ -19,10 +19,11 @@
     <!-- Minimal top-left title plaque -->
     <header class="hud-title" id="hudTitle">
       <div class="phase-switch" role="tablist" aria-label="Game phases">
-        <button class="phase-tab active" id="tabPhase1" role="tab" aria-selected="true">I &middot; First Sluice</button>
-        <button class="phase-tab" id="tabPhase2" role="tab" aria-selected="false">II &middot; Rising Drizzle</button>
-        <button class="phase-tab" id="tabPhase3" role="tab" aria-selected="false">III &middot; Submerged Warning</button>
-        <button class="phase-tab" id="tabPhase4" role="tab" aria-selected="false">IV &middot; Swan</button>
+        <button class="phase-tab active" id="tabPhase1" role="tab" aria-selected="true">I</button>
+        <button class="phase-tab" id="tabPhase2" role="tab" aria-selected="false">II</button>
+        <button class="phase-tab" id="tabPhase3" role="tab" aria-selected="false">III</button>
+        <button class="phase-tab" id="tabPhase4" role="tab" aria-selected="false">IV</button>
+        <button class="phase-tab" id="tabPhase5" role="tab" aria-selected="false">V &middot; Portal</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -137,6 +138,22 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase V) -->
+    <footer class="hud-readout phase5-readout" id="hudReadout5" aria-live="polite" hidden>
+      <div class="ring-status" id="statusBolts">
+        <span class="status-label">Sluice Bolts</span>
+        <div class="terrace-pips">
+          <span class="tpip" id="boltPip0"></span>
+          <span class="tpip" id="boltPip1"></span>
+        </div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active">
+        <span class="status-label">Portal Vortex</span>
+        <span class="status-deg" id="portalPct">12%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -153,6 +170,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase2">II</button>
           <button class="secondary-brass-btn" id="btnJumpPhase3">III</button>
           <button class="secondary-brass-btn" id="btnJumpPhase4">IV</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase5">V</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -203,6 +221,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin4">Reveal the Swan</button>
         <div class="intro-controls-note">Drag mask &amp; axis &middot; Scroll &middot; Arrows, Tab &amp; H</div>
+      </div>
+    </div>
+
+    <!-- Phase V intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay5" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE V</div>
+        <h2 class="intro-title">First Portal Ignition</h2>
+        <p class="intro-copy">
+          Above the wet pagoda terrace, overcast clouds stir.<br />
+          Seat both heavy bronze sluice bolts inward, then turn the central brass wheel<br />
+          to awaken the cyan starlight vortex overhead.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin5">Lock the First Sluice</button>
+        <div class="intro-controls-note">Click Bolts L &amp; R (or 1 &amp; 2) &middot; Spin Wheel &middot; Scroll / Arrows</div>
       </div>
     </div>
 
@@ -327,9 +361,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay4">Align Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Return to Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase5">Phase V: First Portal Ignition</button>
+          <button class="secondary-brass-btn" id="btnReplay4">Align Again</button>
           <button class="secondary-brass-btn" id="btnLinger4">Gaze at the Mirror</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase V grand finale completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay5" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">FIRST PORTAL IGNITED</div>
+        <h2 class="intro-title">The Sky Opens</h2>
+        <p class="complete-quote">
+          &ldquo;As the first sluice locks beneath the eaves,<br />
+          cyan starlight crowns the pagoda in quiet rain.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime5">0:00</span>
+            <span class="stat-key">Ignition Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">100%</span>
+            <span class="stat-key">Vortex Open</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">V / V</span>
+            <span class="stat-key">Phases Complete</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay5">Ignite Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger5">Watch the Vortex</button>
         </div>
       </div>
     </div>
@@ -342,6 +408,7 @@
   <script src="js/phase2.js"></script>
   <script src="js/phase3.js"></script>
   <script src="js/phase4.js"></script>
+  <script src="js/phase5.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
