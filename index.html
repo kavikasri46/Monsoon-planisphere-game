@@ -24,7 +24,8 @@
         <button class="phase-tab" id="tabPhase3" role="tab" aria-selected="false">III</button>
         <button class="phase-tab" id="tabPhase4" role="tab" aria-selected="false">IV</button>
         <button class="phase-tab" id="tabPhase5" role="tab" aria-selected="false">V</button>
-        <button class="phase-tab" id="tabPhase6" role="tab" aria-selected="false">VI &middot; Cascade</button>
+        <button class="phase-tab" id="tabPhase6" role="tab" aria-selected="false">VI</button>
+        <button class="phase-tab" id="tabPhase7" role="tab" aria-selected="false">VII &middot; Surge</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -168,6 +169,19 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase VII) -->
+    <footer class="hud-readout phase7-readout" id="hudReadout7" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Surge</span>
+        <span class="lip-badge warn" id="surgeTimerBadge">10.0s</span>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active">
+        <span class="status-label">Depth</span>
+        <span class="status-deg" id="surgeDepthPct">96%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -186,6 +200,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase4">IV</button>
           <button class="secondary-brass-btn" id="btnJumpPhase5">V</button>
           <button class="secondary-brass-btn" id="btnJumpPhase6">VI</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase7">VII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -268,6 +283,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin6">Engage the Gears</button>
         <div class="intro-controls-note">Click Center Gear (LINK/FREE) &middot; Drag West/East Wheels &middot; Space / Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase VII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay7" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE VII</div>
+        <h2 class="intro-title">The Ten Second Surge</h2>
+        <p class="intro-copy">
+          Lightning splits the sky as water crashes over the bottom stone terrace,<br />
+          completely submerging the lowest brass crank wheel.<br />
+          Open Relief <strong>L</strong> &amp; <strong>R</strong> and spin the submerged wheel below 35% in ten seconds!
+        </p>
+        <button class="primary-brass-btn" id="btnBegin7">Brace for the Strike</button>
+        <div class="intro-controls-note">Click Relief L &amp; R (or 1 &amp; 2) &middot; Spin Wheel &middot; Space / Arrows</div>
       </div>
     </div>
 
@@ -456,9 +487,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay6">Spin Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase7">Phase VII: Ten Second Surge</button>
+          <button class="secondary-brass-btn" id="btnReplay6">Spin Again</button>
           <button class="secondary-brass-btn" id="btnLinger6">Watch the Cascade</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase VII win / fail cards -->
+    <div class="overlay complete-overlay" id="completeOverlay7" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker" id="p7Kicker">SURGE BROKEN</div>
+        <h2 class="intro-title" id="p7Title">Wheel Recovered</h2>
+        <p class="complete-quote" id="p7Quote">
+          &ldquo;Even beneath thunder and black foam,<br />
+          the lowest bronze remembers how to turn.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime7">0.0s</span>
+            <span class="stat-key">Time Left</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val" id="statDepth7">&lt; 35%</span>
+            <span class="stat-key">Terrace Depth</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">VII / VII</span>
+            <span class="stat-key">Phases Complete</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay7">Face the Surge Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger7">Watch the Storm</button>
         </div>
       </div>
     </div>
@@ -473,6 +536,7 @@
   <script src="js/phase4.js"></script>
   <script src="js/phase5.js"></script>
   <script src="js/phase6.js"></script>
+  <script src="js/phase7.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -610,6 +610,67 @@
       });
     }
 
+    playBubbleBurst() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      for (let i = 0; i < 3; i++) {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        const f = 320 + Math.random() * 340;
+        osc.frequency.setValueAtTime(f * 0.72, now + i * 0.045);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.45, now + i * 0.045 + 0.09);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now + i * 0.045);
+        g.gain.linearRampToValueAtTime(0.036, now + i * 0.045 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.11);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.045);
+        osc.stop(now + i * 0.045 + 0.12);
+      }
+    }
+
+    playSurfaceGasp() {
+      if (!this.ready || this.muted || !this.noiseBuffer || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(640, now);
+      bp.frequency.exponentialRampToValueAtTime(1600, now + 0.25);
+      bp.Q.value = 0.8;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.22, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.master);
+      src.start(now);
+      src.stop(now + 0.36);
+    }
+
+    playPhase8Win() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const chord = [174.61, 261.63, 349.23, 440.0, 523.25, 659.25];
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 2 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        const peak = i < 2 ? 0.1 : 0.052 / (i * 0.2 + 0.65);
+        g.gain.setValueAtTime(0.0001, now + i * 0.065);
+        g.gain.linearRampToValueAtTime(peak, now + 0.45 + i * 0.065);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 4.9);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.065);
+        osc.stop(now + 5.1);
+      });
+    }
+
     setProximityResonance(amount) {
       if (!this.ready || !this.droneGain) return;
       const clamped = MP.clamp(amount, 0, 1);
