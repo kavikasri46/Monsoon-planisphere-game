@@ -23,7 +23,8 @@
         <button class="phase-tab" id="tabPhase2" role="tab" aria-selected="false">II</button>
         <button class="phase-tab" id="tabPhase3" role="tab" aria-selected="false">III</button>
         <button class="phase-tab" id="tabPhase4" role="tab" aria-selected="false">IV</button>
-        <button class="phase-tab" id="tabPhase5" role="tab" aria-selected="false">V &middot; Portal</button>
+        <button class="phase-tab" id="tabPhase5" role="tab" aria-selected="false">V</button>
+        <button class="phase-tab" id="tabPhase6" role="tab" aria-selected="false">VI &middot; Cascade</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -154,6 +155,19 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase VI) -->
+    <footer class="hud-readout phase6-readout" id="hudReadout6" aria-live="polite" hidden>
+      <div class="ring-status" id="statusWheelA">
+        <span class="status-label">West</span>
+        <span class="status-deg" id="wheelADeg">—</span>
+      </div>
+      <button class="weir-btn active" id="btnClutchHud" title="Toggle bronze idler clutch (C / Space)">LINK</button>
+      <div class="ring-status" id="statusWheelB">
+        <span class="status-label">East</span>
+        <span class="status-deg" id="wheelBDeg">—</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -171,6 +185,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase3">III</button>
           <button class="secondary-brass-btn" id="btnJumpPhase4">IV</button>
           <button class="secondary-brass-btn" id="btnJumpPhase5">V</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase6">VI</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -237,6 +252,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin5">Lock the First Sluice</button>
         <div class="intro-controls-note">Click Bolts L &amp; R (or 1 &amp; 2) &middot; Spin Wheel &middot; Scroll / Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase VI intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay6" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE VI</div>
+        <h2 class="intro-title">Multi-Tiered Cascade</h2>
+        <p class="intro-copy">
+          Rising rainwater spills across three cascading paddy basins.<br />
+          Toggle the ancient bronze idler gear to free or link the split star wheels,<br />
+          then reunite both halves at the seam while meshed together.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin6">Engage the Gears</button>
+        <div class="intro-controls-note">Click Center Gear (LINK/FREE) &middot; Drag West/East Wheels &middot; Space / Arrows</div>
       </div>
     </div>
 
@@ -393,9 +424,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay5">Ignite Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase6">Phase VI: Multi-Tiered Cascade</button>
+          <button class="secondary-brass-btn" id="btnReplay5">Ignite Again</button>
           <button class="secondary-brass-btn" id="btnLinger5">Watch the Vortex</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase VI completion card -->
+    <div class="overlay complete-overlay" id="completeOverlay6" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">SPLIT WHEELS REUNITED</div>
+        <h2 class="intro-title">Cascade in Harmony</h2>
+        <p class="complete-quote">
+          &ldquo;Three waters turn as one bronze heart;<br />
+          two broken arcs remember a single sky.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime6">0:00</span>
+            <span class="stat-key">Gear Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">Linked</span>
+            <span class="stat-key">Water Gears</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">VI / VI</span>
+            <span class="stat-key">Phases Complete</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay6">Spin Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger6">Watch the Cascade</button>
         </div>
       </div>
     </div>
@@ -409,6 +472,7 @@
   <script src="js/phase3.js"></script>
   <script src="js/phase4.js"></script>
   <script src="js/phase5.js"></script>
+  <script src="js/phase6.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -491,6 +491,125 @@
       });
     }
 
+    playGearClutchToggle(linked = true) {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(linked ? 280 : 420, now);
+      osc.frequency.exponentialRampToValueAtTime(linked ? 520 : 210, now + 0.11);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.095, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    }
+
+    playCascadeComplete() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const chord = [196.0, 293.66, 392.0, 493.88, 587.33, 739.99];
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 2 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        const peak = i < 2 ? 0.1 : 0.05 / (i * 0.22 + 0.7);
+        g.gain.setValueAtTime(0.0001, now + i * 0.07);
+        g.gain.linearRampToValueAtTime(peak, now + 0.5 + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 5.6);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.07);
+        osc.stop(now + 5.8);
+      });
+    }
+
+    playLightningCrack() {
+      if (!this.ready || this.muted || !this.noiseBuffer || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      // Sharp electric crack snap
+      const snap = this.ctx.createBufferSource();
+      snap.buffer = this.noiseBuffer;
+      const hp = this.ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 1400;
+      const sg = this.ctx.createGain();
+      sg.gain.setValueAtTime(0.0001, now);
+      sg.gain.linearRampToValueAtTime(0.45, now + 0.005);
+      sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      snap.connect(hp);
+      hp.connect(sg);
+      sg.connect(this.master);
+      snap.start(now);
+      snap.stop(now + 0.25);
+
+      // Immediate roaring thunder boom
+      this.playDistantThunder(1.0);
+    }
+
+    playSubmergedTurn() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      if (now - this.lastCrankAt < 0.08) return;
+      this.lastCrankAt = now;
+
+      // Muffled deep underwater bronze crank thump
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(118 + Math.random() * 20, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.1);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.14, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    playSurgeFail() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      this.playDistantThunder(0.9);
+      const now = this.ctx.currentTime;
+      const gong = this.ctx.createOscillator();
+      gong.type = 'triangle';
+      gong.frequency.setValueAtTime(123.47, now);
+      gong.frequency.exponentialRampToValueAtTime(98.0, now + 1.4);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.12, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      gong.connect(g);
+      g.connect(this.master);
+      gong.start(now);
+      gong.stop(now + 1.9);
+    }
+
+    playSurgeWin() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const chord = [196.0, 293.66, 392.0, 493.88, 587.33, 783.99];
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 2 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        const peak = i < 2 ? 0.1 : 0.055 / (i * 0.2 + 0.65);
+        g.gain.setValueAtTime(0.0001, now + i * 0.055);
+        g.gain.linearRampToValueAtTime(peak, now + 0.35 + i * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.055);
+        osc.stop(now + 4.6);
+      });
+    }
+
     setProximityResonance(amount) {
       if (!this.ready || !this.droneGain) return;
       const clamped = MP.clamp(amount, 0, 1);

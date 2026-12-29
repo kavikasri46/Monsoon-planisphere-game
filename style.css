@@ -155,8 +155,22 @@ html, body {
 .phase2-readout[hidden],
 .phase3-readout[hidden],
 .phase4-readout[hidden],
-.phase5-readout[hidden] {
+.phase5-readout[hidden],
+.phase6-readout[hidden] {
   display: none;
+}
+
+.phase6-readout {
+  pointer-events: auto;
+}
+
+#btnClutchHud {
+  width: auto;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
 }
 
 .phase2-readout {
