@@ -18,8 +18,11 @@
 
     <!-- Minimal top-left title plaque -->
     <header class="hud-title" id="hudTitle">
-      <div class="phase-kicker">PHASE I &middot; FIRST MONSOON</div>
-      <h1 class="phase-name">The First Sluice</h1>
+      <div class="phase-switch" role="tablist" aria-label="Game phases">
+        <button class="phase-tab active" id="tabPhase1" role="tab" aria-selected="true">I &middot; First Sluice</button>
+        <button class="phase-tab" id="tabPhase2" role="tab" aria-selected="false">II &middot; Rising Drizzle</button>
+      </div>
+      <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
     </header>
 
@@ -74,6 +77,27 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase II) -->
+    <footer class="hud-readout phase2-readout" id="hudReadout2" aria-live="polite" hidden>
+      <div class="weir-selector" role="group" aria-label="Select sluice weir">
+        <span class="status-label">Weir</span>
+        <button class="weir-btn active" data-gate="0">I</button>
+        <button class="weir-btn" data-gate="1">II</button>
+        <button class="weir-btn" data-gate="2">III</button>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active" id="statusTerraces">
+        <span class="status-label">Terraces</span>
+        <div class="terrace-pips" id="terracePips">
+          <span class="tpip"></span>
+          <span class="tpip"></span>
+          <span class="tpip"></span>
+          <span class="tpip"></span>
+        </div>
+        <span class="status-deg" id="eqPct">0%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -85,12 +109,31 @@
           Turn the brass star wheel until Ursa Major meets its reflection,<br />
           then draw the sightline north to unlatch the weir.
         </p>
-        <button class="primary-brass-btn" id="btnBegin">Touch the Wheel</button>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnBegin">Touch the Wheel</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase2">Skip to Phase II</button>
+        </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
     </div>
 
-    <!-- Completion journal card -->
+    <!-- Phase II intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay2" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE II</div>
+        <h2 class="intro-title">The Rising Drizzle</h2>
+        <p class="intro-copy">
+          Rain thickens across the lush hillside terraces.<br />
+          Select Sluice Weir <strong>I</strong>, <strong>II</strong>, or <strong>III</strong> and turn the heavy brass lever<br />
+          to drain runoff until all four basins hold calm equilibrium.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin2">Grip the Lever</button>
+        <div class="intro-controls-note">Click Weir I&ndash;III (or 1&ndash;3) &middot; Crank Lever &middot; Scroll / Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase I completion journal card -->
     <div class="overlay complete-overlay" id="completeOverlay" hidden>
       <div class="complete-card">
         <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
@@ -115,8 +158,40 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay">Turn Again</button>
-          <button class="secondary-brass-btn" id="btnLinger">Stay by the Terrace</button>
+          <button class="primary-brass-btn" id="btnToPhase2">Phase II: Rising Drizzle</button>
+          <button class="secondary-brass-btn" id="btnReplay">Turn Again</button>
+          <button class="secondary-brass-btn" id="btnLinger">Stay Here</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase II completion journal card -->
+    <div class="overlay complete-overlay" id="completeOverlay2" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">HILLSIDE TERRACES BALANCED</div>
+        <h2 class="intro-title">The Drizzle Holds</h2>
+        <p class="complete-quote">
+          &ldquo;Bronze takes the weight of the mountain rain;<br />
+          step by step, the valley drinks in peace.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime2">0:00</span>
+            <span class="stat-key">Balance Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">4 / 4</span>
+            <span class="stat-key">Basins Calm</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">Steady</span>
+            <span class="stat-key">Weir Flow</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay2">Balance Again</button>
+          <button class="secondary-brass-btn" id="btnLinger2">Watch the Rain</button>
         </div>
       </div>
     </div>
@@ -126,6 +201,7 @@
   <script src="js/audio.js"></script>
   <script src="js/planisphere.js"></script>
   <script src="js/scene.js"></script>
+  <script src="js/phase2.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

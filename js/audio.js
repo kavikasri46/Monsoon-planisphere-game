@@ -9,6 +9,7 @@
       this.ctx = null;
       this.master = null;
       this.rainGain = null;
+      this.rainLP = null;
       this.sluiceWaterGain = null;
       this.droneGain = null;
       this.droneOscA = null;
@@ -16,6 +17,7 @@
       this.muted = false;
       this.ready = false;
       this.lastTickAt = 0;
+      this.lastCrankAt = 0;
       this.lastDropAt = 0;
       this.rainLevel = 0.28;
       this.noiseBuffer = null;
@@ -82,6 +84,7 @@
       rainGain.connect(master);
       rainSrc.start();
       this.rainGain = rainGain;
+      this.rainLP = rainLP;
 
       // Sluice rushing water bed (silent until weir opens)
       const waterSrc = ctx.createBufferSource();
@@ -140,10 +143,103 @@
       this.master.gain.setTargetAtTime(mute ? 0 : 0.72, now, 0.08);
     }
 
-    setRainIntensity(level) {
+    setRainIntensity(level, cutoffHz) {
       this.rainLevel = level;
       if (!this.ready || !this.rainGain) return;
-      this.rainGain.gain.setTargetAtTime(level, this.ctx.currentTime, 0.9);
+      const now = this.ctx.currentTime;
+      this.rainGain.gain.setTargetAtTime(level, now, 0.75);
+      if (this.rainLP && cutoffHz) {
+        this.rainLP.frequency.setTargetAtTime(cutoffHz, now, 0.85);
+      }
+    }
+
+    setSluiceFlow(amount) {
+      if (!this.ready || !this.sluiceWaterGain) return;
+      const a = MP.clamp(amount, 0, 1);
+      this.sluiceWaterGain.gain.setTargetAtTime(0.0001 + a * 0.36, this.ctx.currentTime, 0.25);
+    }
+
+    playHeavyCrank(speed = 0.5) {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      if (now - this.lastCrankAt < 0.068) return;
+      this.lastCrankAt = now;
+
+      // Low heavy bronze gear tooth thump
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sawtooth';
+      const base = 135 + Math.random() * 24;
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(58, now + 0.085);
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 460;
+
+      const g = this.ctx.createGain();
+      const peak = MP.clamp(0.06 + speed * 0.075, 0.06, 0.14);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.11);
+
+      // Subtle high metallic chain-link click
+      const click = this.ctx.createOscillator();
+      click.type = 'triangle';
+      click.frequency.setValueAtTime(980 + Math.random() * 140, now);
+      click.frequency.exponentialRampToValueAtTime(420, now + 0.025);
+      const cg = this.ctx.createGain();
+      cg.gain.setValueAtTime(0.0001, now);
+      cg.gain.linearRampToValueAtTime(0.032, now + 0.002);
+      cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+      click.connect(cg);
+      cg.connect(this.master);
+      click.start(now);
+      click.stop(now + 0.04);
+    }
+
+    playClutchSelect() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const freqs = [392, 587.33];
+      freqs.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + i * 0.035);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.85, now + i * 0.035 + 0.12);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now + i * 0.035);
+        g.gain.linearRampToValueAtTime(0.06, now + i * 0.035 + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.035 + 0.15);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.035);
+        osc.stop(now + i * 0.035 + 0.16);
+      });
+    }
+
+    playPhase2Complete() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const chord = [164.81, 246.94, 329.63, 415.30, 493.88, 659.25]; // E major calm
+      chord.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = i < 2 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now + i * 0.08);
+        g.gain.linearRampToValueAtTime(0.08 / (i * 0.35 + 1), now + 0.45 + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 4.6);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now + i * 0.08);
+        osc.stop(now + 4.8);
+      });
     }
 
     setProximityResonance(amount) {

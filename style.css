@@ -44,11 +44,120 @@ html, body {
 /* Title plaque */
 .hud-title {
   position: fixed;
-  top: 24px;
-  left: 28px;
-  pointer-events: none;
-  z-index: 10;
+  top: 22px;
+  left: 26px;
+  pointer-events: auto;
+  z-index: 20;
   transition: opacity 0.8s ease;
+}
+
+.phase-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 166, 87, 0.34);
+  background: rgba(11, 22, 26, 0.56);
+  backdrop-filter: blur(8px);
+}
+
+.phase-tab {
+  border: none;
+  background: transparent;
+  color: rgba(240, 230, 210, 0.65);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.phase-tab:hover {
+  color: var(--parchment);
+}
+
+.phase-tab.active {
+  background: rgba(212, 166, 87, 0.28);
+  color: var(--brass-bright);
+  box-shadow: inset 0 0 0 1px rgba(242, 207, 132, 0.42);
+}
+
+.weir-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.weir-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 166, 87, 0.48);
+  background: rgba(14, 28, 30, 0.72);
+  color: var(--brass-bright);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.weir-btn:hover {
+  border-color: var(--brass-bright);
+  transform: translateY(-1px);
+}
+
+.weir-btn.active {
+  background: var(--brass);
+  border-color: #fff2cc;
+  color: #15201e;
+}
+
+.terrace-pips {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.tpip {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(212, 166, 87, 0.48);
+  background: rgba(84, 152, 174, 0.4);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tpip.balanced {
+  background: #7ee0a8;
+  border-color: #d6ffe6;
+  box-shadow: 0 0 8px rgba(126, 224, 168, 0.72);
+}
+
+.tpip.rising {
+  background: #f0b868;
+  border-color: #ffe4b4;
+}
+
+.tpip.high {
+  background: #ff8c5c;
+  border-color: #ffd6c4;
+  box-shadow: 0 0 9px rgba(255, 140, 92, 0.78);
+}
+
+.hud-readout[hidden],
+.phase2-readout[hidden] {
+  display: none;
+}
+
+.phase2-readout {
+  pointer-events: auto;
 }
 
 .phase-kicker {

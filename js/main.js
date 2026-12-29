@@ -4,16 +4,25 @@
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
 
-  // HUD Elements
-  const introOverlay = document.getElementById('introOverlay');
-  const completeOverlay = document.getElementById('completeOverlay');
-  const btnBegin = document.getElementById('btnBegin');
-  const btnReplay = document.getElementById('btnReplay');
-  const btnLinger = document.getElementById('btnLinger');
+  // Shared HUD elements
+  const tabPhase1 = document.getElementById('tabPhase1');
+  const tabPhase2 = document.getElementById('tabPhase2');
+  const phaseName = document.getElementById('phaseName');
+  const whisperHint = document.getElementById('whisperHint');
   const btnHint = document.getElementById('btnHint');
   const btnAudio = document.getElementById('btnAudio');
   const btnReset = document.getElementById('btnReset');
-  const whisperHint = document.getElementById('whisperHint');
+  const iconSoundOn = btnAudio.querySelector('.icon-sound-on');
+  const iconSoundOff = btnAudio.querySelector('.icon-sound-off');
+
+  // Phase I overlays & HUD
+  const introOverlay = document.getElementById('introOverlay');
+  const completeOverlay = document.getElementById('completeOverlay');
+  const btnBegin = document.getElementById('btnBegin');
+  const btnJumpPhase2 = document.getElementById('btnJumpPhase2');
+  const btnToPhase2 = document.getElementById('btnToPhase2');
+  const btnReplay = document.getElementById('btnReplay');
+  const btnLinger = document.getElementById('btnLinger');
   const hudReadout = document.getElementById('hudReadout');
   const statusOuter = document.getElementById('statusOuter');
   const statusInner = document.getElementById('statusInner');
@@ -21,12 +30,26 @@
   const innerDeg = document.getElementById('innerDeg');
   const ursaPips = Array.from(document.querySelectorAll('#ursaPips .pip'));
   const statTime = document.getElementById('statTime');
-  const iconSoundOn = btnAudio.querySelector('.icon-sound-on');
-  const iconSoundOff = btnAudio.querySelector('.icon-sound-off');
+
+  // Phase II overlays & HUD
+  const introOverlay2 = document.getElementById('introOverlay2');
+  const completeOverlay2 = document.getElementById('completeOverlay2');
+  const btnBegin2 = document.getElementById('btnBegin2');
+  const btnReplay2 = document.getElementById('btnReplay2');
+  const btnLinger2 = document.getElementById('btnLinger2');
+  const hudReadout2 = document.getElementById('hudReadout2');
+  const weirBtns = Array.from(document.querySelectorAll('.weir-btn'));
+  const terracePips = Array.from(document.querySelectorAll('#terracePips .tpip'));
+  const eqPct = document.getElementById('eqPct');
+  const statTime2 = document.getElementById('statTime2');
 
   const audio = new MP.MonsoonAudio();
   const props = MP.createSceneProps(20261229);
 
+  // Active game chapter: 1 (First Sluice) or 2 (Rising Drizzle)
+  let currentPhase = 1;
+
+  // Phase I State
   const state = {
     phase: 'intro', // 'intro' | 'playing' | 'opening' | 'complete'
     time: 0,
@@ -40,14 +63,11 @@
     innerVel: 0,
     outerLocked: false,
     innerLocked: false,
-    outerLockSnapAt: 0,
-    innerLockSnapAt: 0,
     sluiceOpen: 0,
     rainVisual: 0.92,
     hintPulse: 0,
-    hintCooldown: 0,
     hasDragged: false,
-    activeRing: 'outer', // keyboard focus ring: 'outer' | 'inner'
+    activeRing: 'outer',
     hoverRing: null,
     dragRing: null,
     dragLastPointerAngle: 0,
@@ -59,15 +79,100 @@
     completeShown: false,
   };
 
-  let layout = MP.computeLayout(window.innerWidth, window.innerHeight);
+  // Phase II State
+  const p2 = MP.Phase2.createState(90821);
+
+  let layout1 = MP.computeLayout(window.innerWidth, window.innerHeight);
+  let layout2 = MP.Phase2.computeLayout(window.innerWidth, window.innerHeight);
   let lastFrame = performance.now();
 
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout1 = MP.computeLayout(w, h);
+    layout2 = MP.Phase2.computeLayout(w, h);
+  }
+
+  // ------------------------------------------------------------------
+  // Phase Switching
+  // ------------------------------------------------------------------
+  function switchToPhase(num, skipIntro = false) {
+    currentPhase = num;
+    state.keysDown.clear();
+    state.dragRing = null;
+    p2.draggingLever = false;
+    canvas.style.cursor = 'default';
+
+    tabPhase1.classList.toggle('active', num === 1);
+    tabPhase1.setAttribute('aria-selected', num === 1 ? 'true' : 'false');
+    tabPhase2.classList.toggle('active', num === 2);
+    tabPhase2.setAttribute('aria-selected', num === 2 ? 'true' : 'false');
+
+    // Hide all overlays first
+    introOverlay.hidden = true;
+    completeOverlay.hidden = true;
+    introOverlay2.hidden = true;
+    completeOverlay2.hidden = true;
+    audio.setProximityResonance(0);
+
+    if (num === 1) {
+      phaseName.textContent = 'The First Sluice';
+      btnHint.hidden = false;
+      hudReadout2.hidden = true;
+      hudReadout.hidden = false;
+      hudReadout.classList.toggle('hidden', state.phase === 'intro' && !skipIntro);
+      audio.setSluiceFlow(state.sluiceOpen > 0.2 ? 0.9 : 0);
+      audio.setRainIntensity(0.28, 2600);
+      if (skipIntro) {
+        scrambleAngles();
+        state.phase = 'playing';
+        hudReadout.classList.remove('hidden');
+      } else if (state.phase === 'intro') {
+        introOverlay.hidden = false;
+      }
+      updateWhisperText();
+    } else {
+      phaseName.textContent = 'The Rising Drizzle';
+      btnHint.hidden = true;
+      hudReadout.hidden = true;
+      hudReadout2.hidden = false;
+      hudReadout2.classList.remove('hidden');
+      audio.setRainIntensity(0.45, 3200);
+      if (skipIntro) {
+        MP.Phase2.reset(p2);
+        p2.mode = 'playing';
+        audio.init();
+      } else if (p2.mode === 'intro') {
+        introOverlay2.hidden = false;
+      } else if (p2.mode === 'complete' && !p2.completeShown) {
+        completeOverlay2.hidden = false;
+      }
+      updatePhase2Whisper();
+      syncWeirButtons();
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Phase I Helpers & Controls
+  // ------------------------------------------------------------------
   function scrambleAngles() {
-    // Choose pleasing, unmistakable starting offsets that always require rotation
     const outerSigns = Math.random() < 0.5 ? 1 : -1;
     const innerSigns = Math.random() < 0.5 ? 1 : -1;
-    const outerDegOff = 58 + Math.random() * 92; // 58°..150° away from alignment
-    const innerDegOff = 48 + Math.random() * 105; // 48°..153° away from north
+    const outerDegOff = 58 + Math.random() * 92;
+    const innerDegOff = 48 + Math.random() * 105;
 
     state.outerAngle = outerSigns * ((outerDegOff * Math.PI) / 180);
     state.innerAngle = innerSigns * ((innerDegOff * Math.PI) / 180);
@@ -84,95 +189,191 @@
     state.lastInnerTickIdx = Math.round(state.innerAngle / ((15 * Math.PI) / 180));
     state.hintPulse = 0;
     audio.quietSluiceWater();
-    audio.setRainIntensity(0.28);
+    audio.setRainIntensity(0.28, 2600);
     hudReadout.classList.remove('resonant');
     updateWhisperText();
-  }
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    canvas.style.width = `${w}px`;
-    canvas.style.height = `${h}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    layout = MP.computeLayout(w, h);
   }
 
   function spawnRipple(x, y, maxR, alpha = 0.28, playSound = false) {
     if (state.ripples.length > 42) state.ripples.shift();
     state.ripples.push({
-      x,
-      y,
-      r: 1.5,
+      x, y, r: 1.5,
       maxR: maxR || 20 + Math.random() * 28,
       age: 0,
       life: 1.35 + Math.random() * 0.9,
       alpha,
     });
-    if (playSound && state.phase !== 'intro') {
-      const pan = (x / Math.max(1, layout.w)) * 2 - 1;
+    if (playSound && currentPhase === 1 && state.phase !== 'intro') {
+      const pan = (x / Math.max(1, layout1.w)) * 2 - 1;
       audio.playRaindrop(pan, alpha);
     }
   }
 
   function hitTestRing(clientX, clientY) {
-    const dx = clientX - layout.cx;
-    const dy = clientY - layout.cy;
+    const dx = clientX - layout1.cx;
+    const dy = clientY - layout1.cy;
     const dist = Math.hypot(dx, dy);
-    const R = layout.R;
+    const R = layout1.R;
     const W = MP.WHEEL;
 
-    // Inner meridian collar & pointer needle
     if (!state.innerLocked && dist >= R * (W.innerCollarInner * 0.72) && dist <= R * (W.innerCollarOuter * 1.24)) {
       return 'inner';
     }
-    // Check if clicking close to the north pointer needle
     if (!state.innerLocked && dist > R * W.innerCollarOuter && dist < R * 0.96) {
       const ptrA = MP.normalizeAngle(Math.atan2(dx, -dy) - state.innerAngle);
       if (Math.abs(ptrA) < 0.14) return 'inner';
     }
-    // Outer brass star wheel & rete lattice
     if (!state.outerLocked && dist >= R * (W.innerCollarOuter * 1.05) && dist <= R * 1.15) {
       return 'outer';
     }
-    // If outer is already locked, clicking anywhere inside helps grab inner easily
     if (state.outerLocked && !state.innerLocked && dist <= R * 1.06) {
       return 'inner';
     }
     return null;
   }
 
-  function pointerAngle(clientX, clientY) {
-    return Math.atan2(clientY - layout.cy, clientX - layout.cx);
+  function updateWhisperText() {
+    if (currentPhase !== 1) return;
+    if (state.outerLocked && state.innerLocked) {
+      whisperHint.textContent = 'The constellation meets its reflection — the first sluice wakes';
+      whisperHint.classList.add('aligned');
+    } else if (state.outerLocked && !state.innerLocked) {
+      whisperHint.textContent = 'Ursa Major aligned — draw the inner sightline north to the sluice';
+      whisperHint.classList.add('aligned');
+    } else if (!state.outerLocked && state.innerLocked) {
+      whisperHint.textContent = 'Sightline anchored north — turn the outer brass wheel to align Ursa Major';
+      whisperHint.classList.remove('aligned');
+    } else {
+      whisperHint.textContent = state.activeRing === 'inner'
+        ? 'Turn the inner sightline collar north toward the sluice gate'
+        : 'Spin the outer brass wheel to align Ursa Major with its water reflection';
+      whisperHint.classList.remove('aligned');
+    }
   }
 
-  function onPointerDown(e) {
-    if (state.phase !== 'playing') return;
+  function updatePhase2Whisper() {
+    if (currentPhase !== 2) return;
+    if (p2.mode === 'complete') {
+      whisperHint.textContent = 'All four terraces hold calm balance beneath the monsoon drizzle';
+      whisperHint.classList.add('aligned');
+    } else if (p2.allBalanced) {
+      whisperHint.textContent = 'Holding calm equilibrium — keep the weirs steady...';
+      whisperHint.classList.add('aligned');
+    } else if (p2.overflowWarn) {
+      whisperHint.textContent = 'A terrace is cresting — select its weir and crank the lever open';
+      whisperHint.classList.remove('aligned');
+    } else {
+      const label = layout2.gates[p2.selectedGate].label;
+      whisperHint.textContent = `Weir ${label} engaged — turn the heavy brass lever to balance all four basins`;
+      whisperHint.classList.remove('aligned');
+    }
+  }
+
+  function syncWeirButtons() {
+    weirBtns.forEach((btn, i) => btn.classList.toggle('active', p2.selectedGate === i));
+  }
+
+  function selectGate(idx) {
+    if (idx < 0 || idx > 2) return;
+    p2.selectedGate = idx;
+    p2.hasInteracted = true;
     audio.init();
+    audio.playClutchSelect();
+    syncWeirButtons();
+    updatePhase2Whisper();
+  }
+
+  function updateHUD1() {
+    const outErrDeg = Math.round((Math.abs(MP.normalizeAngle(state.outerAngle)) * 180) / Math.PI);
+    const inErrDeg = Math.round((Math.abs(MP.normalizeAngle(state.innerAngle)) * 180) / Math.PI);
+    outerDeg.textContent = state.outerLocked ? 'LOCK' : `${outErrDeg}°`;
+    innerDeg.textContent = state.innerLocked ? 'LOCK' : `${inErrDeg}°`;
+
+    statusOuter.classList.toggle('locked', state.outerLocked);
+    statusOuter.classList.toggle('active', state.activeRing === 'outer' && !state.outerLocked);
+    statusInner.classList.toggle('locked', state.innerLocked);
+    statusInner.classList.toggle('active', state.activeRing === 'inner' && !state.innerLocked);
+
+    const closeness = state.outerLocked ? 7 : Math.floor(MP.clamp(1 - outErrDeg / 78, 0, 1) * 7);
+    for (let i = 0; i < ursaPips.length; i++) {
+      ursaPips[i].classList.toggle('lit', state.outerLocked || i < closeness);
+    }
+  }
+
+  function updateHUD2() {
+    for (let i = 0; i < 4; i++) {
+      const lv = p2.levels[i];
+      const pip = terracePips[i];
+      pip.classList.remove('balanced', 'rising', 'high');
+      if (lv >= 0.88) pip.classList.add('high');
+      else if (lv >= MP.Phase2.TARGET_MIN && lv <= MP.Phase2.TARGET_MAX) pip.classList.add('balanced');
+      else if (lv > MP.Phase2.TARGET_MAX) pip.classList.add('rising');
+    }
+    const pct = Math.round((p2.equilibriumTimer / MP.Phase2.EQUILIBRIUM_HOLD_SEC) * 100);
+    eqPct.textContent = p2.mode === 'complete' ? 'CALM' : `${pct}%`;
+    hudReadout2.classList.toggle('resonant', p2.allBalanced || p2.mode === 'complete');
+    updatePhase2Whisper();
+  }
+
+  // ------------------------------------------------------------------
+  // Pointer, Wheel & Keyboard Input
+  // ------------------------------------------------------------------
+  function onPointerDown(e) {
+    audio.init();
+    if (currentPhase === 2) {
+      if (p2.mode !== 'playing') return;
+      const gi = MP.Phase2.hitTestGate(p2, layout2, e.clientX, e.clientY);
+      if (gi !== -1) {
+        selectGate(gi);
+        return;
+      }
+      if (MP.Phase2.hitTestLever(layout2, e.clientX, e.clientY)) {
+        p2.draggingLever = true;
+        p2.hasInteracted = true;
+        p2.leverVel = 0;
+        p2.dragLastAngle = Math.atan2(e.clientY - layout2.leverY, e.clientX - layout2.leverX);
+        canvas.setPointerCapture(e.pointerId);
+        canvas.style.cursor = 'grabbing';
+      }
+      return;
+    }
+
+    if (state.phase !== 'playing') return;
     const ring = hitTestRing(e.clientX, e.clientY);
     if (!ring) return;
-
     state.dragRing = ring;
     state.activeRing = ring;
     state.hasDragged = true;
-    state.dragLastPointerAngle = pointerAngle(e.clientX, e.clientY);
+    state.dragLastPointerAngle = Math.atan2(e.clientY - layout1.cy, e.clientX - layout1.cx);
     if (ring === 'outer') state.outerVel = 0;
     else state.innerVel = 0;
-
     canvas.setPointerCapture(e.pointerId);
     canvas.style.cursor = 'grabbing';
     spawnRipple(e.clientX, e.clientY, 34, 0.3, false);
   }
 
   function onPointerMove(e) {
-    if (state.dragRing && state.phase === 'playing') {
-      const ang = pointerAngle(e.clientX, e.clientY);
-      let delta = MP.normalizeAngle(ang - state.dragLastPointerAngle);
-      state.dragLastPointerAngle = ang;
+    if (currentPhase === 2) {
+      if (p2.draggingLever && p2.mode === 'playing') {
+        const ang = Math.atan2(e.clientY - layout2.leverY, e.clientX - layout2.leverX);
+        const delta = MP.normalizeAngle(ang - p2.dragLastAngle);
+        p2.dragLastAngle = ang;
+        p2.leverAngle += delta;
+        p2.leverVel = delta * 28;
+        return;
+      }
+      if (p2.mode === 'playing') {
+        p2.hoverGate = MP.Phase2.hitTestGate(p2, layout2, e.clientX, e.clientY);
+        p2.hoverLever = p2.hoverGate === -1 && MP.Phase2.hitTestLever(layout2, e.clientX, e.clientY);
+        canvas.style.cursor = p2.hoverGate !== -1 ? 'pointer' : (p2.hoverLever ? 'grab' : 'default');
+      }
+      return;
+    }
 
+    if (state.dragRing && state.phase === 'playing') {
+      const ang = Math.atan2(e.clientY - layout1.cy, e.clientX - layout1.cx);
+      const delta = MP.normalizeAngle(ang - state.dragLastPointerAngle);
+      state.dragLastPointerAngle = ang;
       if (state.dragRing === 'outer' && !state.outerLocked) {
         state.outerAngle += delta;
         state.outerVel = delta * 36;
@@ -194,19 +395,29 @@
   }
 
   function onPointerUp(e) {
+    if (p2.draggingLever) {
+      p2.draggingLever = false;
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      canvas.style.cursor = p2.hoverLever ? 'grab' : 'default';
+    }
     if (state.dragRing) {
       state.dragRing = null;
-      if (canvas.hasPointerCapture(e.pointerId)) {
-        canvas.releasePointerCapture(e.pointerId);
-      }
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
       canvas.style.cursor = state.hoverRing ? 'grab' : 'default';
     }
   }
 
   function onWheel(e) {
-    if (state.phase !== 'playing') return;
     audio.init();
     e.preventDefault();
+    if (currentPhase === 2) {
+      if (p2.mode !== 'playing') return;
+      p2.hasInteracted = true;
+      p2.leverVel += MP.clamp(e.deltaY, -120, 120) * 0.018;
+      return;
+    }
+
+    if (state.phase !== 'playing') return;
     const target = state.hoverRing || state.activeRing;
     const nudge = MP.clamp(e.deltaY, -120, 120) * 0.0014;
     state.hasDragged = true;
@@ -224,17 +435,42 @@
       toggleAudio();
       return;
     }
+    if (e.key === 'r' || e.key === 'R') {
+      if (currentPhase === 1 && state.phase !== 'intro') restartPhase1();
+      if (currentPhase === 2 && p2.mode !== 'intro') restartPhase2();
+      return;
+    }
+
+    if (currentPhase === 2) {
+      if (p2.mode === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        beginPhase2();
+        return;
+      }
+      if (e.key === '1' || e.key === '2' || e.key === '3') {
+        selectGate(Number(e.key) - 1);
+        return;
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        selectGate((p2.selectedGate + 1) % 3);
+        return;
+      }
+      if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        audio.init();
+        state.keysDown.add(e.key.toLowerCase());
+      }
+      return;
+    }
+
     if (e.key === 'h' || e.key === 'H') {
       triggerHint();
       return;
     }
-    if (e.key === 'r' || e.key === 'R') {
-      if (state.phase !== 'intro') restartGame();
-      return;
-    }
     if (state.phase === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
-      beginGame();
+      beginPhase1();
       return;
     }
     if (state.phase !== 'playing') return;
@@ -252,7 +488,7 @@
       return;
     }
 
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'a' || e.key === 'A' || e.key === 'd' || e.key === 'D') {
+    if (['arrowleft', 'arrowright', 'a', 'd'].includes(e.key.toLowerCase())) {
       e.preventDefault();
       audio.init();
       state.hasDragged = true;
@@ -264,6 +500,9 @@
     state.keysDown.delete(e.key.toLowerCase());
   }
 
+  // ------------------------------------------------------------------
+  // Button Actions
+  // ------------------------------------------------------------------
   function toggleAudio() {
     audio.init();
     const next = !audio.muted;
@@ -273,14 +512,14 @@
   }
 
   function triggerHint() {
-    if (state.phase !== 'playing') return;
+    if (currentPhase !== 1 || state.phase !== 'playing') return;
     audio.init();
     state.hintPulse = 1.0;
     btnHint.classList.add('active');
     setTimeout(() => btnHint.classList.remove('active'), 1600);
   }
 
-  function beginGame() {
+  function beginPhase1() {
     audio.init();
     state.phase = 'playing';
     introOverlay.classList.add('fading');
@@ -292,7 +531,19 @@
     updateWhisperText();
   }
 
-  function restartGame() {
+  function beginPhase2() {
+    audio.init();
+    p2.mode = 'playing';
+    introOverlay2.classList.add('fading');
+    setTimeout(() => {
+      introOverlay2.hidden = true;
+      introOverlay2.classList.remove('fading');
+    }, 680);
+    syncWeirButtons();
+    updatePhase2Whisper();
+  }
+
+  function restartPhase1() {
     audio.init();
     completeOverlay.hidden = true;
     introOverlay.hidden = true;
@@ -301,89 +552,33 @@
     hudReadout.classList.remove('hidden');
   }
 
-  function lingerAtTerrace() {
-    completeOverlay.hidden = true;
-    state.phase = 'complete';
+  function restartPhase2() {
+    audio.init();
+    completeOverlay2.hidden = true;
+    introOverlay2.hidden = true;
+    MP.Phase2.reset(p2);
+    p2.mode = 'playing';
+    syncWeirButtons();
+    updatePhase2Whisper();
   }
 
-  function updateWhisperText() {
-    if (state.outerLocked && state.innerLocked) {
-      whisperHint.textContent = 'The constellation meets its reflection — the first sluice wakes';
-      whisperHint.classList.add('aligned');
-    } else if (state.outerLocked && !state.innerLocked) {
-      whisperHint.textContent = 'Ursa Major aligned — draw the inner sightline north to the sluice';
-      whisperHint.classList.add('aligned');
-    } else if (!state.outerLocked && state.innerLocked) {
-      whisperHint.textContent = 'Sightline anchored north — turn the outer brass wheel to align Ursa Major';
-      whisperHint.classList.remove('aligned');
-    } else {
-      whisperHint.textContent = state.activeRing === 'inner'
-        ? 'Turn the inner sightline collar north toward the sluice gate'
-        : 'Spin the outer brass wheel to align Ursa Major with its water reflection';
-      whisperHint.classList.remove('aligned');
-    }
-  }
-
-  function formatTime(sec) {
-    const s = Math.max(0, Math.floor(sec));
-    const m = Math.floor(s / 60);
-    const rem = s % 60;
-    return `${m}:${rem < 10 ? '0' : ''}${rem}`;
-  }
-
-  function updateHUD() {
-    const outErrDeg = Math.round((Math.abs(MP.normalizeAngle(state.outerAngle)) * 180) / Math.PI);
-    const inErrDeg = Math.round((Math.abs(MP.normalizeAngle(state.innerAngle)) * 180) / Math.PI);
-
-    outerDeg.textContent = state.outerLocked ? 'LOCK' : `${outErrDeg}°`;
-    innerDeg.textContent = state.innerLocked ? 'LOCK' : `${inErrDeg}°`;
-
-    statusOuter.classList.toggle('locked', state.outerLocked);
-    statusOuter.classList.toggle('active', state.activeRing === 'outer' && !state.outerLocked);
-    statusInner.classList.toggle('locked', state.innerLocked);
-    statusInner.classList.toggle('active', state.activeRing === 'inner' && !state.innerLocked);
-
-    // Progressively light up the 7 Ursa Major pips as outer wheel nears 0°
-    const closeness = state.outerLocked ? 7 : Math.floor(MP.clamp(1 - outErrDeg / 78, 0, 1) * 7);
-    for (let i = 0; i < ursaPips.length; i++) {
-      ursaPips[i].classList.toggle('lit', state.outerLocked || i < closeness);
-    }
-  }
-
-  function triggerSluiceSequence() {
-    state.phase = 'opening';
-    state.celebrationTimer = 0;
-    hudReadout.classList.add('resonant');
-    audio.setProximityResonance(0);
-    audio.playSluiceOpen();
-    updateWhisperText();
-    // Gentle ripple burst radiating from the brass plinth
-    spawnRipple(layout.cx, layout.cy, layout.R * 2.2, 0.45, false);
-    statTime.textContent = formatTime(state.playElapsed);
-  }
-
-  function stepPhysics(dt) {
+  // ------------------------------------------------------------------
+  // Phase I Simulation Step
+  // ------------------------------------------------------------------
+  function stepPhase1(dt) {
     state.time += dt;
-    if (state.phase === 'playing') {
-      state.playElapsed += dt;
-    }
+    if (state.phase === 'playing') state.playElapsed += dt;
+    if (state.hintPulse > 0) state.hintPulse = Math.max(0, state.hintPulse - dt * 0.28);
 
-    // Smoothly decay optional hint shimmer
-    if (state.hintPulse > 0) {
-      state.hintPulse = Math.max(0, state.hintPulse - dt * 0.28);
-    }
-
-    // Spawn gentle monsoon raindrop ripples
     state.rippleTimer -= dt;
     const rippleRate = state.phase === 'opening' || state.phase === 'complete' ? 0.14 : 0.22;
     if (state.rippleTimer <= 0) {
       state.rippleTimer = rippleRate * (0.65 + Math.random() * 0.75);
-      const rx = 40 + Math.random() * (layout.w - 80);
-      const ry = layout.sluiceY + 14 + Math.random() * (layout.h - layout.sluiceY - 40);
+      const rx = 40 + Math.random() * (layout1.w - 80);
+      const ry = layout1.sluiceY + 14 + Math.random() * (layout1.h - layout1.sluiceY - 40);
       spawnRipple(rx, ry, 18 + Math.random() * 34, 0.24 + Math.random() * 0.16, Math.random() < 0.34);
     }
 
-    // Update expanding water ripples
     for (let i = state.ripples.length - 1; i >= 0; i--) {
       const rp = state.ripples[i];
       rp.age += dt;
@@ -392,7 +587,6 @@
       if (rp.age >= rp.life) state.ripples.splice(i, 1);
     }
 
-    // Keyboard rotation force
     if (state.phase === 'playing') {
       let kDir = 0;
       if (state.keysDown.has('arrowleft') || state.keysDown.has('a')) kDir -= 1;
@@ -404,7 +598,6 @@
       }
     }
 
-    // Inertia & damping when not actively dragging
     const damp = Math.exp(-5.4 * dt);
     if (!state.outerLocked && state.dragRing !== 'outer') {
       state.outerAngle += state.outerVel * dt;
@@ -417,7 +610,6 @@
       if (Math.abs(state.innerVel) < 0.002) state.innerVel = 0;
     }
 
-    // Tactile brass ratchet tick sound every 10° (outer) / 15° (inner)
     const outerTickIdx = Math.round(state.outerAngle / ((10 * Math.PI) / 180));
     if (outerTickIdx !== state.lastOuterTickIdx) {
       state.lastOuterTickIdx = outerTickIdx;
@@ -429,7 +621,6 @@
       audio.playBrassTick(Math.abs(state.innerVel) * 0.5, true);
     }
 
-    // Magnetic detent pull & crisp snap-lock when playing
     if (state.phase === 'playing') {
       const W = MP.WHEEL;
       const outErr = MP.normalizeAngle(state.outerAngle);
@@ -443,14 +634,11 @@
           state.outerAngle = 0;
           state.outerVel = 0;
           state.outerLocked = true;
-          state.outerLockSnapAt = state.time;
           if (state.dragRing === 'outer') state.dragRing = null;
           if (!state.innerLocked) state.activeRing = 'inner';
           audio.playRingLock('outer');
-          MP.URSA_STARS.forEach((_, i) => {
-            setTimeout(() => audio.playStarIgnite(i), i * 75);
-          });
-          spawnRipple(layout.cx, layout.cy, layout.R * 1.65, 0.42, false);
+          MP.URSA_STARS.forEach((_, i) => setTimeout(() => audio.playStarIgnite(i), i * 75));
+          spawnRipple(layout1.cx, layout1.cy, layout1.R * 1.65, 0.42, false);
           updateWhisperText();
         }
       }
@@ -463,31 +651,33 @@
           state.innerAngle = 0;
           state.innerVel = 0;
           state.innerLocked = true;
-          state.innerLockSnapAt = state.time;
           if (state.dragRing === 'inner') state.dragRing = null;
           if (!state.outerLocked) state.activeRing = 'outer';
           audio.playRingLock('inner');
-          spawnRipple(layout.cx, layout.cy, layout.R * 1.45, 0.36, false);
+          spawnRipple(layout1.cx, layout1.cy, layout1.R * 1.45, 0.36, false);
           updateWhisperText();
         }
       }
 
-      // Smoothly modulate ambient resonance hum based on closest unlocked ring
       const outProx = state.outerLocked ? 0 : MP.clamp(1 - Math.abs(outErr) / (Math.PI * 0.28), 0, 1);
       const inProx = state.innerLocked ? 0 : MP.clamp(1 - Math.abs(inErr) / (Math.PI * 0.24), 0, 1);
       audio.setProximityResonance(Math.max(outProx, inProx));
 
       if (state.outerLocked && state.innerLocked) {
-        triggerSluiceSequence();
+        state.phase = 'opening';
+        state.celebrationTimer = 0;
+        hudReadout.classList.add('resonant');
+        audio.setProximityResonance(0);
+        audio.playSluiceOpen();
+        updateWhisperText();
+        spawnRipple(layout1.cx, layout1.cy, layout1.R * 2.2, 0.45, false);
+        statTime.textContent = formatTime(state.playElapsed);
       }
     }
 
-    // Sluice opening cinematic progression
     if (state.phase === 'opening' || state.phase === 'complete') {
       state.celebrationTimer += dt;
-      // Smoothly slide open heavy timber sluice gates over ~3.2s
       state.sluiceOpen = MP.clamp(state.sluiceOpen + dt * 0.32, 0, 1);
-      // Rain eases slightly in reverence then swells softly
       state.rainVisual = MP.lerp(state.rainVisual, 0.72, dt * 0.6);
       if (state.phase === 'opening' && !state.completeShown && state.celebrationTimer > 3.6) {
         state.completeShown = true;
@@ -495,21 +685,29 @@
       }
     }
 
-    // Gentle living drift on intro screen before the player touches the wheel
     if (state.phase === 'intro') {
       state.outerAngle += Math.sin(state.time * 0.35) * 0.0005;
       state.innerAngle -= Math.cos(state.time * 0.28) * 0.0004;
     }
 
-    updateHUD();
+    updateHUD1();
   }
 
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
     lastFrame = now;
 
-    stepPhysics(dt);
-    MP.renderScene(ctx, state, layout);
+    if (currentPhase === 1) {
+      stepPhase1(dt);
+      MP.renderScene(ctx, state, layout1);
+    } else {
+      MP.Phase2.step(p2, dt, layout2, audio, state.keysDown, () => {
+        statTime2.textContent = formatTime(p2.playElapsed);
+        completeOverlay2.hidden = false;
+      });
+      updateHUD2();
+      MP.Phase2.render(ctx, p2, layout2);
+    }
 
     requestAnimationFrame(frame);
   }
@@ -524,14 +722,32 @@
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
-  btnBegin.addEventListener('click', beginGame);
-  btnReplay.addEventListener('click', restartGame);
-  btnLinger.addEventListener('click', lingerAtTerrace);
+  tabPhase1.addEventListener('click', () => switchToPhase(1));
+  tabPhase2.addEventListener('click', () => switchToPhase(2));
+  btnBegin.addEventListener('click', beginPhase1);
+  btnJumpPhase2.addEventListener('click', () => switchToPhase(2, false));
+  btnToPhase2.addEventListener('click', () => switchToPhase(2, false));
+  btnBegin2.addEventListener('click', beginPhase2);
+  btnReplay.addEventListener('click', restartPhase1);
+  btnReplay2.addEventListener('click', restartPhase2);
+  btnLinger.addEventListener('click', () => {
+    completeOverlay.hidden = true;
+    state.phase = 'complete';
+  });
+  btnLinger2.addEventListener('click', () => {
+    completeOverlay2.hidden = true;
+  });
   btnHint.addEventListener('click', triggerHint);
   btnAudio.addEventListener('click', toggleAudio);
-  btnReset.addEventListener('click', restartGame);
+  btnReset.addEventListener('click', () => {
+    if (currentPhase === 1) restartPhase1();
+    else restartPhase2();
+  });
+  weirBtns.forEach((btn) => {
+    btn.addEventListener('click', () => selectGate(Number(btn.dataset.gate)));
+  });
 
-  // Initialize!
+  // Boot into Phase I with Phase II one click away
   hudReadout.classList.add('hidden');
   resize();
   scrambleAngles();
