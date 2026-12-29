@@ -35,6 +35,7 @@
         <button class="phase-tab" id="tabPhase14" role="tab" aria-selected="false">XIV</button>
         <button class="phase-tab" id="tabPhase15" role="tab" aria-selected="false">XV</button>
         <button class="phase-tab" id="tabPhase16" role="tab" aria-selected="false">XVI</button>
+        <button class="phase-tab" id="tabPhase17" role="tab" aria-selected="false">XVII</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -291,6 +292,14 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase XVII) -->
+    <footer class="hud-readout phase17-readout" id="hudReadout17" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Beacons</span>
+        <div class="terrace-pips"><span class="tpip" id="fPip0"></span><span class="tpip" id="fPip1"></span><span class="tpip" id="fPip2"></span></div>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -319,6 +328,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase14">XIV</button>
           <button class="secondary-brass-btn" id="btnJumpPhase15">XV</button>
           <button class="secondary-brass-btn" id="btnJumpPhase16">XVI</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase17">XVII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -557,6 +567,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin16">Meet the Great Wheel</button>
         <div class="intro-controls-note">Click Levers I–III &middot; Keys 1, 2, 3</div>
+      </div>
+    </div>
+
+    <!-- Phase XVII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay17" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE XVII</div>
+        <h2 class="intro-title">Torrential Flash Flood</h2>
+        <p class="intro-copy">
+          Torrential rain submerges the bottom two terrace tiers.<br />
+          Step across the three slippery stone platforms above the floodline<br />
+          and light every high brass storm pin to drain the surge.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin17">Leap to the Stones</button>
+        <div class="intro-controls-note">Click Platforms &middot; Keys 1–3 or &larr;/&rarr;</div>
       </div>
     </div>
 
@@ -1011,9 +1037,32 @@
           <div class="stat"><span class="stat-val">XVI / XVI</span><span class="stat-key">Complete</span></div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay16">Scramble Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase17">Phase XVII: Flash Flood</button>
+          <button class="secondary-brass-btn" id="btnReplay16">Scramble Again</button>
           <button class="secondary-brass-btn" id="btnLinger16">Watch the Wheel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase XVII grand finale card -->
+    <div class="overlay complete-overlay" id="completeOverlay17" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; XVII / XVII</div>
+        <h2 class="intro-title">Flood Receded</h2>
+        <p class="complete-quote">
+          &ldquo;Three wet stones above the roaring dark,<br />
+          and every beacon called the bottom tiers back to air.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat"><span class="stat-val" id="statTime17">0:00</span><span class="stat-key">Time</span></div>
+          <div class="stat"><span class="stat-val">3 / 3</span><span class="stat-key">Beacons</span></div>
+          <div class="stat"><span class="stat-val">XVII / XVII</span><span class="stat-key">Complete</span></div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay17">Cross Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Replay from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger17">Watch the Stones</button>
         </div>
       </div>
     </div>
@@ -1038,6 +1087,7 @@
   <script src="js/phase14.js"></script>
   <script src="js/phase15.js"></script>
   <script src="js/phase16.js"></script>
+  <script src="js/phase17.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
