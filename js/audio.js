@@ -19,6 +19,7 @@
       this.lastTickAt = 0;
       this.lastCrankAt = 0;
       this.lastDropAt = 0;
+      this.lastWarnAt = 0;
       this.rainLevel = 0.28;
       this.noiseBuffer = null;
     }
@@ -240,6 +241,112 @@
         osc.start(now + i * 0.08);
         osc.stop(now + 4.8);
       });
+    }
+
+    playDistantThunder(intensity = 0.6) {
+      if (!this.ready || this.muted || !this.noiseBuffer || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      src.loop = true;
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(115 + intensity * 65, now);
+      lp.frequency.exponentialRampToValueAtTime(48, now + 3.8);
+
+      const g = this.ctx.createGain();
+      const peak = MP.clamp(0.18 + intensity * 0.24, 0.14, 0.44);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.28);
+      g.gain.exponentialRampToValueAtTime(peak * 0.42, now + 1.4);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+
+      src.connect(lp);
+      lp.connect(g);
+      g.connect(this.master);
+      src.start(now);
+      src.stop(now + 4.4);
+    }
+
+    playLeverLatch(idx = 0) {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const base = [155, 185, 220][idx % 3];
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.42, now + 0.075);
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 520;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    }
+
+    playSiltJamClear() {
+      if (!this.ready || this.muted || !this.noiseBuffer || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      // Metallic ring release
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(620, now + 0.12);
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.0001, now);
+      og.gain.linearRampToValueAtTime(0.09, now + 0.01);
+      og.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      osc.connect(og);
+      og.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.26);
+
+      // Bubbling silt flush burst
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(720, now);
+      bp.frequency.exponentialRampToValueAtTime(280, now + 0.55);
+      bp.Q.value = 1.2;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, now);
+      ng.gain.linearRampToValueAtTime(0.24, now + 0.03);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+      src.connect(bp);
+      bp.connect(ng);
+      ng.connect(this.master);
+      src.start(now);
+      src.stop(now + 0.62);
+    }
+
+    playWarningPulse() {
+      if (!this.ready || this.muted || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      if (now - this.lastWarnAt < 1.35) return;
+      this.lastWarnAt = now;
+
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = 196; // muted G3 bronze gong warning
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.055, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.95);
     }
 
     setProximityResonance(amount) {

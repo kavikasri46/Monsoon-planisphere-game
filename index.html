@@ -21,6 +21,7 @@
       <div class="phase-switch" role="tablist" aria-label="Game phases">
         <button class="phase-tab active" id="tabPhase1" role="tab" aria-selected="true">I &middot; First Sluice</button>
         <button class="phase-tab" id="tabPhase2" role="tab" aria-selected="false">II &middot; Rising Drizzle</button>
+        <button class="phase-tab" id="tabPhase3" role="tab" aria-selected="false">III &middot; Submerged Warning</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -98,6 +99,20 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase III) -->
+    <footer class="hud-readout phase3-readout" id="hudReadout3" aria-live="polite" hidden>
+      <div class="ring-status active" id="statusLip">
+        <span class="status-label">Basin Depth</span>
+        <span class="lip-badge warn" id="lipBadge">LIP TOUCH</span>
+        <span class="status-deg" id="depthPct">86%</span>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active">
+        <span class="status-label">Safe Hold</span>
+        <span class="status-deg" id="holdPct">0%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -111,7 +126,8 @@
         </p>
         <div class="complete-actions">
           <button class="primary-brass-btn" id="btnBegin">Touch the Wheel</button>
-          <button class="secondary-brass-btn" id="btnJumpPhase2">Skip to Phase II</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase2">Phase II</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase3">Phase III</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -130,6 +146,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin2">Grip the Lever</button>
         <div class="intro-controls-note">Click Weir I&ndash;III (or 1&ndash;3) &middot; Crank Lever &middot; Scroll / Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase III intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay3" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE III</div>
+        <h2 class="intro-title">Submerged Lever Warning</h2>
+        <p class="intro-copy">
+          Storm clouds gather above the valley.<br />
+          Muddy ripples barely kiss the base of the first bronze lever.<br />
+          Throw all three levers open and clear silt jams to pull the water down.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin3">Take the Levers</button>
+        <div class="intro-controls-note">Drag levers &middot; Click jammed levers &middot; Keys 1&ndash;3 &amp; Arrows</div>
       </div>
     </div>
 
@@ -190,8 +222,40 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay2">Balance Again</button>
+          <button class="primary-brass-btn" id="btnToPhase3">Phase III: Submerged Warning</button>
+          <button class="secondary-brass-btn" id="btnReplay2">Balance Again</button>
           <button class="secondary-brass-btn" id="btnLinger2">Watch the Rain</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase III completion journal card -->
+    <div class="overlay complete-overlay" id="completeOverlay3" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">FLOODWATER DRAWN BACK</div>
+        <h2 class="intro-title">The Bronze Holds</h2>
+        <p class="complete-quote">
+          &ldquo;Mud leaves its ring upon the stone,<br />
+          yet the three weirs stand unbowed before the storm.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime3">0:00</span>
+            <span class="stat-key">Drain Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">&lt; 38%</span>
+            <span class="stat-key">Safe Crest</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">Cleared</span>
+            <span class="stat-key">Warning</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay3">Hold the Storm Again</button>
+          <button class="secondary-brass-btn" id="btnLinger3">Watch the Clouds</button>
         </div>
       </div>
     </div>
@@ -202,6 +266,7 @@
   <script src="js/planisphere.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/phase2.js"></script>
+  <script src="js/phase3.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

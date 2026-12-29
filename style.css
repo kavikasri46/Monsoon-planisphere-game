@@ -152,12 +152,41 @@ html, body {
 }
 
 .hud-readout[hidden],
-.phase2-readout[hidden] {
+.phase2-readout[hidden],
+.phase3-readout[hidden] {
   display: none;
 }
 
 .phase2-readout {
   pointer-events: auto;
+}
+
+.lip-badge {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 162, 112, 0.55);
+  color: #ffc29c;
+  background: rgba(162, 56, 32, 0.35);
+}
+
+.lip-badge.warn {
+  animation: warnPulse 1.3s ease-in-out infinite;
+}
+
+.lip-badge.safe {
+  border-color: rgba(132, 232, 174, 0.65);
+  color: #b8f8d0;
+  background: rgba(34, 112, 72, 0.35);
+  animation: none;
+}
+
+@keyframes warnPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.52; }
 }
 
 .phase-kicker {
