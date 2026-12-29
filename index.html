@@ -25,7 +25,8 @@
         <button class="phase-tab" id="tabPhase4" role="tab" aria-selected="false">IV</button>
         <button class="phase-tab" id="tabPhase5" role="tab" aria-selected="false">V</button>
         <button class="phase-tab" id="tabPhase6" role="tab" aria-selected="false">VI</button>
-        <button class="phase-tab" id="tabPhase7" role="tab" aria-selected="false">VII &middot; Surge</button>
+        <button class="phase-tab" id="tabPhase7" role="tab" aria-selected="false">VII</button>
+        <button class="phase-tab" id="tabPhase8" role="tab" aria-selected="false">VIII &middot; Dive</button>
       </div>
       <h1 class="phase-name" id="phaseName">The First Sluice</h1>
       <p class="whisper-hint" id="whisperHint">Spin the outer brass wheel to align Ursa Major</p>
@@ -182,6 +183,19 @@
       </div>
     </footer>
 
+    <!-- Diegetic bottom alignment strip (Phase VIII) -->
+    <footer class="hud-readout phase8-readout" id="hudReadout8" aria-live="polite" hidden>
+      <div class="ring-status active">
+        <span class="status-label">Star Clarity</span>
+        <span class="status-deg" id="clarityPct">88%</span>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="ring-status active">
+        <span class="status-label">Breath</span>
+        <span class="status-deg" id="breathPct">100%</span>
+      </div>
+    </footer>
+
     <!-- Atmospheric intro scrim -->
     <div class="overlay intro-overlay" id="introOverlay">
       <div class="intro-card">
@@ -201,6 +215,7 @@
           <button class="secondary-brass-btn" id="btnJumpPhase5">V</button>
           <button class="secondary-brass-btn" id="btnJumpPhase6">VI</button>
           <button class="secondary-brass-btn" id="btnJumpPhase7">VII</button>
+          <button class="secondary-brass-btn" id="btnJumpPhase8">VIII</button>
         </div>
         <div class="intro-controls-note">Drag rings &middot; Scroll &middot; Arrows &amp; Tab</div>
       </div>
@@ -299,6 +314,22 @@
         </p>
         <button class="primary-brass-btn" id="btnBegin7">Brace for the Strike</button>
         <div class="intro-controls-note">Click Relief L &amp; R (or 1 &amp; 2) &middot; Spin Wheel &middot; Space / Arrows</div>
+      </div>
+    </div>
+
+    <!-- Phase VIII intro scrim -->
+    <div class="overlay intro-overlay" id="introOverlay8" hidden>
+      <div class="intro-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker">MONSOON PLANISPHERE &middot; PHASE VIII</div>
+        <h2 class="intro-title">Diving for the Submerged</h2>
+        <p class="intro-copy">
+          Plunge beneath the swirling rainwater.<br />
+          Turn the drowned bronze lever to flush creeping muddy runoff<br />
+          before it ruins the star alignment shining overhead.
+        </p>
+        <button class="primary-brass-btn" id="btnBegin8">Dive Below</button>
+        <div class="intro-controls-note">Drag Lever Right/Down &middot; Hold &rarr;/D &middot; SPACE / AIR for Breath</div>
       </div>
     </div>
 
@@ -519,9 +550,41 @@
           </div>
         </div>
         <div class="complete-actions">
-          <button class="primary-brass-btn" id="btnReplay7">Face the Surge Again</button>
-          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="primary-brass-btn" id="btnToPhase8">Phase VIII: Dive Below</button>
+          <button class="secondary-brass-btn" id="btnReplay7">Face the Surge Again</button>
           <button class="secondary-brass-btn" id="btnLinger7">Watch the Storm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase VIII win / fail card -->
+    <div class="overlay complete-overlay" id="completeOverlay8" hidden>
+      <div class="complete-card">
+        <div class="ornament-line"><span></span><em>&#10022;</em><span></span></div>
+        <div class="intro-kicker" id="p8Kicker">RUNOFF FLUSHED</div>
+        <h2 class="intro-title" id="p8Title">Stars Preserved</h2>
+        <p class="complete-quote" id="p8Quote">
+          &ldquo;Silt swirls down into the stone dark;<br />
+          above the breaking surface, the stars burn clean.&rdquo;
+        </p>
+        <div class="complete-stats">
+          <div class="stat">
+            <span class="stat-val" id="statTime8">0:00</span>
+            <span class="stat-key">Dive Time</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val" id="statClarity8">100%</span>
+            <span class="stat-key">Star Clarity</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">VIII / VIII</span>
+            <span class="stat-key">Complete</span>
+          </div>
+        </div>
+        <div class="complete-actions">
+          <button class="primary-brass-btn" id="btnReplay8">Dive Again</button>
+          <button class="secondary-brass-btn" id="btnRestartCycle">Begin from Phase I</button>
+          <button class="secondary-brass-btn" id="btnLinger8">Float in the Stillness</button>
         </div>
       </div>
     </div>
@@ -537,6 +600,7 @@
   <script src="js/phase5.js"></script>
   <script src="js/phase6.js"></script>
   <script src="js/phase7.js"></script>
+  <script src="js/phase8.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
